@@ -17,28 +17,28 @@
     "sources/blank4.geojson": {
       id: "PAC_3d",
       type: "pmtiles",
-      url: "/tiles/tiles-v1/pac_depth.pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/pac_depth.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 7
     },
     "sources/blank5.geojson": {
       id: "PHS_3d",
       type: "pmtiles",
-      url: "/tiles/tiles-v1/phs_depth.pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/phs_depth.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 7
     },
     "sources/blank6.geojson": {
       id: "gsi_avs",
       type: "pmtiles",
-      url: "/tiles/tiles-v1/gsi_avs30.pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/gsi_avs30.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 10
     },
     "sources/blank7.geojson": {
       id: "usgs_avs_mosaic",
       type: "pmtiles",
-      url: "/tiles/tiles-v1/usgs_avs30_mosaic.pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/usgs_avs30_mosaic.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 7
     }

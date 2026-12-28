@@ -14,6 +14,20 @@
   };
 
   var RASTER_LAYERS = {
+    "sources/blank2.geojson": {
+      id: "jshis_arv",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/jshis_arv400.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
+    "sources/blank3.geojson": {
+      id: "jshis_avs",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/jshis_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
     "sources/blank4.geojson": {
       id: "PAC_3d",
       type: "pmtiles",
@@ -41,6 +55,20 @@
       url: "https://maps-1fy.pages.dev/tiles/tiles-v1/usgs_avs30_mosaic.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 7
+    },
+    "sources/blank11.geojson": {
+      id: "Zobun",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/shindo_zobun.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
+    "sources/blank12.geojson": {
+      id: "usgs_avs_slope",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/usgs_avs30_slope.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 6
     }
   };
 

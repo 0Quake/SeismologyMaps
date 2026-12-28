@@ -11131,3 +11131,12 @@ MapMenu
 		max-height: 40vh;
 	}
 }
+
+/* ズームレベル案内が右下の凡例パネルと重ならないよう下部中央・前面に配置 */
+#zoomGuidePanel {
+	left: 50%;
+	right: auto !important;
+	transform: translateX(-50%);
+	z-index: 1000 !important;
+	max-width: calc(100vw - 20px);
+}

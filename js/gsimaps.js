@@ -20186,8 +20186,8 @@ GSI.VectorTileLayer = L.Layer.extend({
     zoomOffset: 0,
     opacity: 1,
     zIndex: 1,
-    unloadInvisibleTiles: L.Browser.mobile,
-    updateWhenIdle: L.Browser.mobile,
+    unloadInvisibleTiles: true,
+    updateWhenIdle: true,
     async: false
   },
 

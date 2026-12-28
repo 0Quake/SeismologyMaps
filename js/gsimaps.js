@@ -8295,16 +8295,19 @@ GSI.LayersJSON = L.Evented.extend({
   _onLoad: function (url, data) {
     var json = JSON.parse(data);
 
-    var initEvecDisaster = function (entries, func) {
-      if (!entries) return;
-      for (var i = 0; i < entries.length; i++) {
-        if (entries[i].title == "指定緊急避難場所") {
+    var initEvecDisaster = function(entries, func) {
+      if  (!entries) return;
+      for( var i=0; i<entries.length; i++ ) {
+        if (entries[i].title == "指定緊急避難場所・指定避難所") {
+
           entries[i]["title_evac"] = CONFIG.layerEvacuationFolderSYS;
         } else if (entries[i].title == "自然災害伝承碑") {
           entries[i]["title_evac"] = CONFIG.DisasterLoreFolder;
           entries[i]["title_disasterlore"] = CONFIG.DisasterLoreFolderSYS;
         } else if (entries[i].title == "火山土地条件図　数値データ（火山地形分類）") {
           entries[i]["title_evac"] = CONFIG.VolcanoTerrainFolderSYS;
+        } else if (entries[i].title == "火山防災関連施設") {
+          entries[i]["title_volcano"] = CONFIG.layerVolcanoFolderSYS;
         } else {
           func(entries[i].entries, func);
         }
@@ -8313,7 +8316,7 @@ GSI.LayersJSON = L.Evented.extend({
     if ((json.layers) && (json.layers[0].title) && (!json.layers[0].title_sys)) {
       var hybridjson = JSON.parse("{ \"layers\":[] }");
       for (var ll in json.layers) {
-        if (json.layers[ll].title == "指定緊急避難場所") {
+        if (json.layers[ll].title == "指定緊急避難場所・指定避難所") {
           var json_evac2 = JSON.parse("{ \"type\": \"LayerGroup\", \"title\": \"" + CONFIG.layerEvacuationFolder + "\", \"title_evac\": \"" + CONFIG.layerEvacuationFolderSYS + "\", \"iconUrl\": \"\", \"open\": false, \"toggleall\": false, \"entries\": [] }");
           json_evac2.entries = json.layers[ll].entries.concat();
           hybridjson.layers.push(json_evac2);
@@ -8327,6 +8330,11 @@ GSI.LayersJSON = L.Evented.extend({
           var json_dh = JSON.parse("{ \"type\": \"LayerGroup\", \"title\": \"" + CONFIG.VolcanoTerrainFolder + "\", \"title_volcano_terrain\": \"" + CONFIG.VolcanoTerrainFolderSYS + "\", \"iconUrl\": \"\", \"open\": false, \"toggleall\": false, \"entries\": [] }");
           json_dh.entries = json.layers[ll].entries.concat();
           hybridjson.layers.push(json_dh);
+        }
+        else if (json.layers[ll].title == "火山防災関連施設") {
+          var json_vdpf = JSON.parse("{ \"type\": \"LayerGroup\", \"title\": \"" + CONFIG.layerVolcanoFolder + "\", \"title_volcano\": \"" + CONFIG.layerVolcanoFolderSYS + "\", \"iconUrl\": \"\", \"open\": false, \"toggleall\": false, \"entries\": [] }");
+          json_vdpf.entries = json.layers[ll].entries.concat();
+          hybridjson.layers.push(json_vdpf);
         }
         else {
           initEvecDisaster(json.layers[ll].entries, initEvecDisaster);
@@ -9457,14 +9465,80 @@ GSI.Modal.confirmDialog = GSI.Modal.Dialog.extend({
     var li1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.EVAC.CONFIRMITEM1);
     var li2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.EVAC.CONFIRMITEM2);
     var li3 = $('<li>').attr({ "value": "3" }).html(GSI.TEXT.EVAC.CONFIRMITEM3);
+    var li4 = $('<li>').attr({ "value": "4" }).html(GSI.TEXT.EVAC.CONFIRMITEM4);
     var atten = $('<div>').html(GSI.TEXT.EVAC.ATTENTION);
 
     var dol = $('<ol>');
     var dli1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.EVAC.DATAITEM1);
     var dli2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.EVAC.DATAITEM2);
     var dli3 = $('<li>').attr({ "value": "3" }).html(GSI.TEXT.EVAC.DATAITEM3);
-    var dli4 = $('<li>').attr({ "value": "4" }).html(GSI.TEXT.EVAC.DATAITEM5);
-    var datten = $('<div>').html(GSI.TEXT.EVAC.ATTENTIONDATA);
+
+    uol.append(li1);
+    uol.append(li2);
+    uol.append(li3);
+    uol.append(li4);
+    liframe1.append(atten);
+    liframe1.append(uol);
+
+    dol.append(dli1);
+    dol.append(dli2);
+    dol.append(dli3);
+    liframe2.append(dol);
+
+    inframe.append(frmct);
+    inframe.append(liframe1);
+    inframe.append(liframe2);
+
+    frame.append(inframe);
+    var titleFrame = $('<div>').addClass('gsi_modal_dialog_header').html(this.options.title);
+
+    var dialogFrame = GSI.Modal.Dialog.prototype.getContent.call(this);
+
+    this.dialogContent.append(titleFrame);
+    this.dialogContent.append(frame);
+
+    return dialogFrame;
+  },
+  onPositiveButtonClick: function () {
+    this.hide();
+    this.fire('positive');
+  },
+  onNegativeButtonClick: function () {
+    this.hide();
+    this.fire('negative');
+  }
+});
+
+/************************************************************************
+ L.Class
+ - GSI.Modal.BaseClass
+   - GSI.Modal.Dialog
+     - GSI.Modal.volcanoConfirmDialog（火山防災関連施設免責事項選択ダイアログ）
+ ************************************************************************/
+GSI.Modal.volcanoConfirmDialog = GSI.Modal.Dialog.extend({
+  options: {
+    positiveButtonText: 'ＯＫ',
+    nagativeButtonText: 'キャンセル',
+    title: "免責事項"
+    , message: ""
+    , width: 460
+  },
+  getContent: function () {
+    var frame = $('<div>').css({ 'height': '280px', 'overflow': 'auto' }).addClass('gsi_modal_dialog_content');
+    var inframe = $('<div>').css({ 'margin': '10px' });
+    var liframe1 = $('<div>').css({ 'margin': '5px 18px 0px 0px' });
+    var liframe2 = $('<div>').css({ 'margin': '0px 18px 0px 0px' });
+    var frmct = $('<div>').html(GSI.TEXT.VDPF.CONFIRMTOP);
+    var uol = $('<ol>');
+    var li1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.VDPF.CONFIRMITEM1);
+    var li2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.VDPF.CONFIRMITEM2);
+    var li3 = $('<li>').attr({ "value": "3" }).html(GSI.TEXT.VDPF.CONFIRMITEM3);
+    var atten = $('<div>').html(GSI.TEXT.VDPF.ATTENTION);
+
+    var dol = $('<ol>');
+    var dli1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.VDPF.DATAITEM1);
+    var dli2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.VDPF.DATAITEM2);
+    var datten = $('<div>').html(GSI.TEXT.VDPF.ATTENTIONDATA);
 
     uol.append(li1);
     uol.append(li2);
@@ -9474,8 +9548,74 @@ GSI.Modal.confirmDialog = GSI.Modal.Dialog.extend({
 
     dol.append(dli1);
     dol.append(dli2);
-    dol.append(dli3);
-    dol.append(dli4);
+    liframe2.append(datten);
+    liframe2.append(dol);
+
+    inframe.append(frmct);
+    inframe.append(liframe1);
+    inframe.append(liframe2);
+
+    frame.append(inframe);
+    var titleFrame = $('<div>').addClass('gsi_modal_dialog_header').html(this.options.title);
+
+    var dialogFrame = GSI.Modal.Dialog.prototype.getContent.call(this);
+
+    this.dialogContent.append(titleFrame);
+    this.dialogContent.append(frame);
+
+    return dialogFrame;
+  },
+  onPositiveButtonClick: function () {
+    this.hide();
+    this.fire('positive');
+  },
+  onNegativeButtonClick: function () {
+    this.hide();
+    this.fire('negative');
+  }
+});
+
+/************************************************************************
+ L.Class
+ - GSI.Modal.BaseClass
+   - GSI.Modal.Dialog
+     - GSI.Modal.volcanoConfirmDialog（火山防災関連施設免責事項選択ダイアログ）
+ ************************************************************************/
+GSI.Modal.volcanoConfirmDialog = GSI.Modal.Dialog.extend({
+  options: {
+    positiveButtonText: 'ＯＫ',
+    nagativeButtonText: 'キャンセル',
+    title: "免責事項"
+    , message: ""
+    , width: 460
+  },
+  getContent: function () {
+    var frame = $('<div>').css({ 'height': '280px', 'overflow': 'auto' }).addClass('gsi_modal_dialog_content');
+    var inframe = $('<div>').css({ 'margin': '10px' });
+    var liframe1 = $('<div>').css({ 'margin': '5px 18px 0px 0px' });
+    var liframe2 = $('<div>').css({ 'margin': '0px 18px 0px 0px' });
+    var frmct = $('<div>').html(GSI.TEXT.VDPF.CONFIRMTOP);
+    var uol = $('<ol>');
+    var li1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.VDPF.CONFIRMITEM1);
+    var li2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.VDPF.CONFIRMITEM2);
+    var li3 = $('<li>').attr({ "value": "3" }).html(GSI.TEXT.VDPF.CONFIRMITEM3);
+    var li4 = $('<li>').attr({ "value": "4" }).html(GSI.TEXT.VDPF.CONFIRMITEM4);
+    var atten = $('<div>').html(GSI.TEXT.VDPF.ATTENTION);
+
+    var dol = $('<ol>');
+    var dli1 = $('<li>').attr({ "value": "1" }).html(GSI.TEXT.VDPF.DATAITEM1);
+    var dli2 = $('<li>').attr({ "value": "2" }).html(GSI.TEXT.VDPF.DATAITEM2);
+    var datten = $('<div>').html(GSI.TEXT.VDPF.ATTENTIONDATA);
+
+    uol.append(li1);
+    uol.append(li2);
+    uol.append(li3);
+    uol.append(li4);
+    liframe1.append(atten);
+    liframe1.append(uol);
+
+    dol.append(dli1);
+    dol.append(dli2);
     liframe2.append(datten);
     liframe2.append(dol);
 
@@ -12201,6 +12341,12 @@ L.Util.extend(GSI.KML, {
     var style = {};
     var sl = xml.getElementsByTagName('Style');
 
+    for (var i = 0; i < sl.length; i++) {
+      style['#' + sl[i].getAttribute('id')] = this.parseStyleElement(sl[i]);
+    }
+    return style;
+  },
+  parseStyleElement: function (e) {
     var attributes = {
       color: true, width: true, Icon: true, href: true,
       hotSpot: true, scale: true
@@ -12244,30 +12390,27 @@ L.Util.extend(GSI.KML, {
       return options;
     }
 
-    for (var i = 0; i < sl.length; i++) {
-      var e = sl[i], el;
-      var options = {}, poptions = {}, ioptions = {};
-      el = e.getElementsByTagName('LineStyle');
-      if (el && el[0]) { options = _parse(el[0]); }
-      el = e.getElementsByTagName('PolyStyle');
-      if (el && el[0]) { poptions = _parse(el[0]); }
-      if (poptions.color) { options.fillColor = poptions.color; }
-      if (poptions.opacity || poptions.opacity == 0) { options.fillOpacity = poptions.opacity; }
-      el = e.getElementsByTagName('IconStyle');
-      if (el && el[0]) { ioptions = _parse(el[0]); }
-      if (ioptions.href) {
-        // save anchor info until the image is loaded
-        options.icon = {
-          iconUrl: ioptions.href,
-          shadowUrl: null,
-          iconAnchorRef: { x: ioptions.x, y: ioptions.y },
-          iconAnchorType: { x: ioptions.xunits, y: ioptions.yunits },
-          _iconScale: ioptions.scale
-        };
-      }
-      style['#' + e.getAttribute('id')] = options;
+    var el;
+    var options = {}, poptions = {}, ioptions = {};
+    el = e.getElementsByTagName('LineStyle');
+    if (el && el[0]) { options = _parse(el[0]); }
+    el = e.getElementsByTagName('PolyStyle');
+    if (el && el[0]) { poptions = _parse(el[0]); }
+    if (poptions.color) { options.fillColor = poptions.color; }
+    if (poptions.opacity || poptions.opacity == 0) { options.fillOpacity = poptions.opacity; }
+    el = e.getElementsByTagName('IconStyle');
+    if (el && el[0]) { ioptions = _parse(el[0]); }
+    if (ioptions.href) {
+      // save anchor info until the image is loaded
+      options.icon = {
+        iconUrl: ioptions.href,
+        shadowUrl: null,
+        iconAnchorRef: { x: ioptions.x, y: ioptions.y },
+        iconAnchorType: { x: ioptions.xunits, y: ioptions.yunits },
+        _iconScale: ioptions.scale
+      };
     }
-    return style;
+    return options;
   },
   parseStyleMap: function (xml, existingStyles) {
     var sl = xml.getElementsByTagName('StyleMap');
@@ -12312,6 +12455,14 @@ L.Util.extend(GSI.KML, {
       var url = el[i].childNodes[0].nodeValue;
       for (var a in style[url]) {
         options[a] = style[url][a];
+      }
+    }
+    // inline Style in Placemark overrides shared style (KML spec)
+    el = place.getElementsByTagName('Style');
+    for (i = 0; i < el.length; i++) {
+      var inlineOptions = this.parseStyleElement(el[i]);
+      for (var b in inlineOptions) {
+        options[b] = inlineOptions[b];
       }
     }
     options.geodesic = style.geodesic;
@@ -15241,15 +15392,15 @@ GSI.MapToImage.TileLayer = L.Evented.extend({
       else {
         if (this.options.blend) {
           texture.globalCompositeOperation = "multiply";
-          texture.drawImage(tilePoint.img[0], 0, 0, 256, 256,
+          texture.drawImage(tilePoint.img[0], 0, 0, tilePoint.img[0].width, tilePoint.img[0].height,
             tilePoint.pos.x, tilePoint.pos.y,
-            tilePoint.size, tilePoint.size);
+            256, 256);
           texture.globalCompositeOperation = "source-over";
         }
         else {
-          texture.drawImage(tilePoint.img[0], 0, 0, 256, 256,
+          texture.drawImage(tilePoint.img[0], 0, 0, tilePoint.img[0].width, tilePoint.img[0].height,
             tilePoint.pos.x, tilePoint.pos.y,
-            tilePoint.size, tilePoint.size);
+            256, 256);
 
         }
       }
@@ -26921,6 +27072,7 @@ GSI.MapManager = L.Evented.extend({
     this._initializeFooter(ctrlSetting.contextMenu.visible, viewSetting.footer);
 
     this._confirmDlg = new GSI.Modal.confirmDialog(this._map);
+    this._volcanoConfirmDlg = new GSI.Modal.volcanoConfirmDialog(this._map);
 
     var cs = queryParams.getControlSetting();
 
@@ -27729,7 +27881,7 @@ GSI.Footer = L.Evented.extend({
   // 標高　表示用コンテナ作成
   _createElevationContainer: function (parentContainer) {
     var container = $("<div>").addClass("item-frame");
-    var heading = $("<span>").addClass("heading").html("標高（全国標高改定以前の値）:");
+    var heading = $("<span>").addClass("heading").html("標高:");
     this._elevationView = $("<span>").addClass("elevation").html("---");
     this._elevationComment = $("<span>").addClass("mini-comment").html("");
 
@@ -46204,7 +46356,7 @@ GSI.GeoJpegMarker = L.Marker.extend({
   },
 
   _getDirectionKey: function (direction) {
-    if (direction >= 337.5 && direction < 22.5) {
+    if (direction >= 337.5 || direction < 22.5) {
       return "n";
     } else if (direction >= 22.5 && direction < 67.5) {
       return "ne";
@@ -47576,7 +47728,7 @@ GSI.MapListPanel = GSI.MapPanelContainer.extend({
         this._makeLayer(li, a, item);
       }
       li.append(a);
-      this._listContainer.append(li);
+      if (!liRefresh) this._listContainer.append(li);
 
       if ((item.entries) || (this._cocoTileLayer.getVisible() && item.cocotile && !item.hasTile)) continue;
 
@@ -48081,6 +48233,15 @@ GSI.MapListPanel = GSI.MapPanelContainer.extend({
         this._expandFolder(item);
       }
     }
+    else if ((item) && (item.title_volcano && item.title_volcano == CONFIG.layerVolcanoFolderSYS)) {
+      if (!CONFIG.layerVolcanoIsConfirmOK) {
+        this._mapManager._volcanoConfirmDlg.onPositiveButtonClick = L.bind(this.onVolcanoConfirmOkClick, this, item);
+        this._mapManager._volcanoConfirmDlg.show();
+      }
+      else {
+        this._expandFolder(item);
+      }
+    }
     else {
       this._expandFolder(item);
       // 202303 hideにする条件を変更。
@@ -48096,6 +48257,13 @@ GSI.MapListPanel = GSI.MapPanelContainer.extend({
     this._mapManager._evacDialog.show();
 
     CONFIG.layerEvacuationIsConfirmOK = true;
+    this._expandFolder(item);
+  },
+
+  onVolcanoConfirmOkClick: function (item) {
+    this._mapManager._volcanoConfirmDlg.hide();
+
+    CONFIG.layerVolcanoIsConfirmOK = true;
     this._expandFolder(item);
   },
 

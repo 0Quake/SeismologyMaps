@@ -838,13 +838,35 @@
           "html": "<div class='layer_text'>南極の地形図や写真など、南極の情報を閲覧できます。</div>",
           "entries": [
             {
-              "type": "Layer",
+              "type": "LayerGroup",
+              "title": "南極の地理空間情報（整備範囲）",
               "id": "southpole_spec",
-              "title": "南極の地理空間情報（整備範囲へジャンプ）",
-              "url": "https://maps.gsi.go.jp/xyz/southpole_spec/2/2/3.geojson",
-              "html": "<div class='layer_text'><p>南極の情報が整備されている範囲を表示します。</p></div>概ね、東経15度から59度、南緯65度から79度の範囲の一部となります。",
-              "maxNativeZoom": 2,
-              "maxZoom": 18
+              "toggleall": true,
+              "html": "<div class='layer_text'><p>南極の情報が整備されている範囲を表示します。</p></div>概ね、東経15度から59度、南緯65度から79度の範囲の一部となります。<div class=\"gsi_layerinfo_kaisetu\"><p>背景図について</p></div>整備範囲内の地形を概観できるよう、以下のデータソースを使用して、1,000万分1南極大陸に準じた表現で表示した地図です。<br><br>データソース：<br>海岸線、等高線、露岩及び棚氷：SCAR Antarctic Digital Database<br>地名：SCAR Composite Gazetteer of Antarctica、<br>既存の南極地形図及び南極地勢図<br><br><a target=\"_blank\" href=\"https://www.gsi.go.jp/antarctic/index.html\">南極の地理空間情報</a>",
+              "area": {
+                "lat": -69.004121,
+                "lng": 39.582034,
+                "zoom": 2
+              },
+              "entries": [
+                {
+                  "type": "Layer",
+                  "id": "southpole_spec_ras",
+                  "title": "南極の地理空間情報（整備範囲）",
+                  "url": "https://maps.gsi.go.jp/xyz/southpole_spec_ras/{z}/{x}/{y}.png",
+                  "cocotile": false,
+                  "html": ""
+                },
+                {
+                  "type": "Layer",
+                  "id": "southpole_spec_vec",
+                  "title": "南極の地理空間情報（整備範囲）",
+                  "url": "https://maps.gsi.go.jp/xyz/southpole_spec_vec/{z}/{x}/{y}.geojson",
+                  "html": "",
+                  "maxNativeZoom": 2,
+                  "maxZoom": 8
+                }
+              ]
             },
             {
               "type": "Layer",
@@ -997,7 +1019,7 @@
                   "type": "Layer",
                   "id": "_southpole_50000_spec_2",
                   "title": "1:50,000　南極地形図（標高版）整備範囲",
-                  "url": "https://maps.gsi.go.jp/xyz/southpole_50000_spec_2/2/2/3.geojson",
+                  "url": "https://maps.gsi.go.jp/xyz/southpole_50000_spec_2/{z}/{x}/{y}.geojson",
                   "cocotile": false,
                   "html": "",
                   "maxNativeZoom": 2,
@@ -1025,6 +1047,32 @@
                   "id": "_southpole_satellite_250000_spec",
                   "title": "1:250,000　南極衛星画像図（楕円体高版）整備範囲",
                   "url": "https://maps.gsi.go.jp/xyz/southpole_satellite_250000_spec/{z}/{x}/{y}.geojson",
+                  "html": "",
+                  "maxNativeZoom": 2,
+                  "maxZoom": 18
+                }
+              ]
+            },
+            {
+              "type": "LayerGroup",
+              "title": "1:250,000　南極衛星画像図（標高版）",
+              "id": "southpole_satellite_250000_2",
+              "toggleall": true,
+              "html": "<div class='layer_text'><p>1:250,000　南極衛星画像図（標高版）<br><br>1:250,000　南極衛星画像図（標高版）については、等高線の高さは標高を使用しています。<br><br><br></p></div><a target=\"_blank\" href=\"https://maps.gsi.go.jp/legend/antarctic/southpole_satellite_250000_2.png\">凡例</a><br><br><a target=\"_blank\" href=\"https://www.gsi.go.jp/antarctic/index.html\">南極の地理空間情報</a>",
+              "entries": [
+                {
+                  "type": "Layer",
+                  "id": "southpole_satellite_250000_2",
+                  "title": "1:250,000　南極衛星画像図（標高版）",
+                  "url": "https://maps.gsi.go.jp/xyz/southpole_satellite_250000_2/{z}/{x}/{y}.png",
+                  "cocotile": false,
+                  "html": ""
+                },
+                {
+                  "type": "Layer",
+                  "id": "southpole_satellite_250000_spec_2",
+                  "title": "1:250,000　南極衛星画像図（標高版）整備範囲",
+                  "url": "https://maps.gsi.go.jp/xyz/southpole_satellite_250000_spec_2/{z}/{x}/{y}.geojson",
                   "html": "",
                   "maxNativeZoom": 2,
                   "maxZoom": 18
@@ -1187,7 +1235,7 @@
             },
             {
               "type": "LayerGroup",
-              "title": "土地分類基本調査（土地履歴調査）－政策統括官付",
+              "title": "土地分類基本調査（土地履歴調査）（国土交通省政策統括官）",
               "html": "<div class='layer_text'><p>土地分類基本調査（土地履歴調査）で整備した調査成果図。地形分類や災害履歴の情報を見ることができます。</p></div>",
               "toggleall": false,
               "src": "./layers_tochibunrui.txt"
@@ -1244,7 +1292,7 @@
             },
             {
               "type": "LayerGroup",
-              "title": "地質図－産総研地質調査総合センター",
+              "title": "地質図（産総研地質調査総合センター）",
               "html": "<div class='layer_text'><p>全国の地質図を表示します。</p></div>",
               "toggleall": false,
               "src": "./layers_gsj.txt"
@@ -1270,7 +1318,7 @@
               "minZoom": 15,
               "maxZoom": 18,
               "maxNativeZoom": 15,
-              "html": "<div class='layer_text'><p>ボーリング柱状図を見ることができます。</p></div>国土地盤情報サイト <a target='_blank' href='http://www.kunijiban.pwri.go.jp/jp/'>KuniJiban</a> が提供する国土交通省の地盤情報です（ズームレベル15以上で表示されます）。ご利用にあたっては<a target='_blank' href='http://www.kunijiban.pwri.go.jp/jp/terms.html'>利用規約</a>を遵守いただけますようお願い致します。<br>＜凡例＞<br><img src='https://maps.gsi.go.jp/portal/sys/v4/symbols/098.png' width='15' height='15'>XML提供<br><img src='https://maps.gsi.go.jp/portal/sys/v4/symbols/099.png' width='15' height='15'>PDF提供"
+              "html": "<div class='layer_text'><p>ボーリング柱状図を見ることができます。</p></div>国土地盤情報サイト <a target='_blank' href='http://www.kunijiban.pwri.go.jp/jp/'>KuniJiban</a> が提供する国土交通省の地盤情報です（ズームレベル15以上で表示されます）。ご利用にあたっては<a target='_blank' href='http://www.kunijiban.pwri.go.jp/jp/terms.html'>利用規約</a>を遵守いただけますようお願い致します。"
             },
             {
               "type": "Layer",
@@ -1376,7 +1424,7 @@
                   "type": "Layer",
                   "id": "kokuarea_kanseikentou",
                   "title": "管制圏・情報圏",
-                  "url": "https://maps.gsi.go.jp/tmp/20250210_kokuarea_demosite/xyz/kokuarea_kanseikentou/{z}/{x}/{y}.geojson",
+                  "url": "https://maps.gsi.go.jp/xyz/kokuarea_kanseikentou/{z}/{x}/{y}.geojson",
                   "minZoom": 8,
                   "maxZoom": 18,
                   "maxNativeZoom": 8,
@@ -1386,7 +1434,7 @@
                   "type": "Layer",
                   "id": "kokuarea_tokubetsukanseiku",
                   "title": "特別管制区",
-                  "url": "https://maps.gsi.go.jp/tmp/20250210_kokuarea_demosite/xyz/kokuarea_tokubetsukanseiku/{z}/{x}/{y}.geojson",
+                  "url": "https://maps.gsi.go.jp/xyz/kokuarea_tokubetsukanseiku/{z}/{x}/{y}.geojson",
                   "minZoom": 8,
                   "maxZoom": 18,
                   "maxNativeZoom": 8,
@@ -1396,7 +1444,7 @@
                   "type": "Layer",
                   "id": "kokuarea_shinnyuukanseiku",
                   "title": "進入管制区",
-                  "url": "https://maps.gsi.go.jp/tmp/20250210_kokuarea_demosite/xyz/kokuarea_shinnyuukanseiku/{z}/{x}/{y}.geojson",
+                  "url": "https://maps.gsi.go.jp/xyz/kokuarea_shinnyuukanseiku/{z}/{x}/{y}.geojson",
                   "minZoom": 8,
                   "maxZoom": 18,
                   "maxNativeZoom": 8,
@@ -1406,11 +1454,57 @@
                   "type": "Layer",
                   "id": "kokuarea_minkankunren",
                   "title": "民間訓練試験空域",
-                  "url": "https://maps.gsi.go.jp/tmp/20250210_kokuarea_demosite/xyz/kokuarea_minkankunren/{z}/{x}/{y}.geojson",
+                  "url": "https://maps.gsi.go.jp/xyz/kokuarea_minkankunren/{z}/{x}/{y}.geojson",
                   "minZoom": 8,
                   "maxZoom": 18,
                   "maxNativeZoom": 8,
                   "html": "<div class='layer_text'><p>航空法第132条の85第1項第1号に規定する無人航空機の飛行禁止空域を飛行させる場合は、空域を管轄する管制機関等との調整が必要です。青色の空域は、民間訓練試験空域（訓練空域）を表します。（ズームレベル８～18で表示されます）<br><br>なお、この情報には誤差が含まれている場合があります。境界付近等、飛行範囲が複数の空域に係る可能性がある場合は、管轄する管制機関等に確認願います。<br>詳細については、<a target='_blank' href='http://www.mlit.go.jp/koku/koku_tk10_000003.html'>国土交通省ホームページ</a>で確認してください。"
+                }
+              ]
+            },
+            {
+              "type": "LayerGroup",
+              "title": "小型無人機等飛行禁止法に基づく対象施設周辺地域（警察庁）",
+              "html": "",
+              "toggleall": false,
+              "entries": [
+                {
+                  "type": "LayerGroup",
+                  "title": "対象施設周辺地域（レッドゾーン＋イエローゾーン）",
+                  "html": "　小型無人機等飛行禁止法の対象施設及びその指定敷地等（レッドゾーン）並びにレッドゾーン以外の対象施設周辺地域（イエローゾーン）を表示します（ズームレベル8～18で表示されます）。<br>　対象施設周辺地域（レッドゾーン及びイエローゾーン）の上空では、次に掲げる場合を除き、小型無人機等の飛行が禁止されています。<br>　①　対象施設の管理者又はその同意を得た者が当該対象施設に係る対象施設周辺地域の上空において行う場合<br>　②　土地の所有者等又はその同意を得た者が当該土地の上空において行う場合<br>　③　国又は地方公共団体の業務を実施するために行う場合<br>　①～③の場合でも、都道府県公安委員会等への事前の通報が必要になります。<br>　小型無人機等飛行禁止法の詳細については、<a target='_blank' href='https://www.npa.go.jp/bureau/security/kogatamujinki/index.html'>警察庁ウェブサイト</a>及び同ウェブサイトに掲載の関係府省庁等のウェブサイトを確認してください。<br>　なお、本情報で示すレッドゾーン及びイエローゾーンの範囲には誤差がある場合があります。",
+                  "id": "drone_rz_yz",
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "drone_rz_yz_yz",
+                      "title": "対象施設周辺地域（イエローゾーン）",
+                      "url": "https://maps.gsi.go.jp/xyz/drone_yz/{z}/{x}/{y}.geojson",
+                      "cocotile": false,
+                      "minZoom": 8,
+                      "maxZoom": 18,
+                      "maxNativeZoom": 8
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "drone_rz_yz_rz",
+                      "title": "対象施設及びその指定敷地等（レッドゾーン）",
+                      "url": "https://maps.gsi.go.jp/xyz/drone_rz/{z}/{x}/{y}.geojson",
+                      "cocotile": false,
+                      "minZoom": 8,
+                      "maxZoom": 18,
+                      "maxNativeZoom": 8
+                    }
+                  ]
+                },
+                {
+                  "type": "Layer",
+                  "id": "drone_yz_rz_event",
+                  "title": "期間を定めて指定した施設（レッドゾーン＋イエローゾーン）",
+                  "url": "https://maps.gsi.go.jp/xyz/drone_yz_rz_event/{z}/{x}/{y}.geojson",
+                  "minZoom": 8,
+                  "maxZoom": 18,
+                  "maxNativeZoom": 2,
+                  "html": "　小型無人機等飛行禁止法の対象施設及びその指定敷地等（レッドゾーン）並びにレッドゾーン以外の対象施設周辺地域（イエローゾーン）を表示します（ズームレベル8～18で表示されます）。<br>　対象施設周辺地域（レッドゾーン及びイエローゾーン）の上空では、次に掲げる場合を除き、小型無人機等の飛行が禁止されています。<br>　①　対象施設の管理者又はその同意を得た者が当該対象施設に係る対象施設周辺地域の上空において行う場合<br>　②　土地の所有者等又はその同意を得た者が当該土地の上空において行う場合<br>　③　国又は地方公共団体の業務を実施するために行う場合<br>　①～③の場合でも、都道府県公安委員会等への事前の通報が必要になります。<br>　小型無人機等飛行禁止法の詳細については、<a target='_blank' href='https://www.npa.go.jp/bureau/security/kogatamujinki/index.html'>警察庁ウェブサイト</a>及び同ウェブサイトに掲載の関係府省庁等のウェブサイトを確認してください。<br>　なお、本情報で示すレッドゾーン及びイエローゾーンの範囲には誤差がある場合があります。"
                 }
               ]
             },
@@ -1465,9 +1559,346 @@
               "entries": [
                 {
                   "type": "LayerGroup",
+                  "title": "2026年迅速更新情報",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "jin202612",
+                      "title": "12月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/104.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202612/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202611",
+                      "title": "11月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/103.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202611/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202610",
+                      "title": "10月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/102.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202610/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202609",
+                      "title": "9月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/101.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202609/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202608",
+                      "title": "8月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/087.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202608/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202607",
+                      "title": "7月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/086.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202607/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202606",
+                      "title": "6月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/085.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202606/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202605",
+                      "title": "5月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/084.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202605/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202604",
+                      "title": "4月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/083.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202604/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202603",
+                      "title": "3月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/082.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202603/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202602",
+                      "title": "2月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/081.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202602/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202601",
+                      "title": "1月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/080.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202601/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
+                  "title": "2026年面的更新情報",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "men202611",
+                      "title": "11月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202611/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202610",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202610/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202608",
+                      "title": "8月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202608/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202607",
+                      "title": "7月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202607/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202606",
+                      "title": "6月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202606/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202605",
+                      "title": "5月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202605/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202604",
+                      "title": "4月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202604/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202603",
+                      "title": "3月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202603/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202602",
+                      "title": "2月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202602/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
+                  "title": "2026年登山道更新情報",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "toz202611",
+                      "title": "11月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202611/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202610",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202610/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202609",
+                      "title": "9月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202609/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202608",
+                      "title": "8月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202608/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202607",
+                      "title": "7月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202607/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202604",
+                      "title": "4月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202604/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202603",
+                      "title": "3月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202603/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202601",
+                      "title": "1月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202601/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
                   "title": "2025年迅速更新情報",
                   "toggleall": false,
                   "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "jin202512",
+                      "title": "12月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/104.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202512/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202511",
+                      "title": "11月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/103.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202511/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202510",
+                      "title": "10月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/102.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202510/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202509",
+                      "title": "9月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/101.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202509/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202508",
+                      "title": "8月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/087.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202508/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202507",
+                      "title": "7月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/086.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202507/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202506",
+                      "title": "6月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/085.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202506/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "jin202504",
+                      "title": "4月更新",
+                      "iconUrl": "https://maps.gsi.go.jp/portal/sys/v4/symbols/083.png",
+                      "url": "https://maps.gsi.go.jp/xyz/jin202504/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
                     {
                       "type": "Layer",
                       "id": "jin202503",
@@ -1504,6 +1935,46 @@
                   "entries": [
                     {
                       "type": "Layer",
+                      "id": "men202510",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202510/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202509",
+                      "title": "9月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202509/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202508",
+                      "title": "8月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202508/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202506",
+                      "title": "6月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202506/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "men202504",
+                      "title": "4月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/men202504/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
                       "id": "men202503",
                       "title": "3月更新",
                       "url": "https://maps.gsi.go.jp/xyz/men202503/{z}/{x}/{y}.geojson",
@@ -1533,6 +2004,54 @@
                   "title": "2025年登山道更新情報",
                   "toggleall": false,
                   "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "toz202512",
+                      "title": "12月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202512/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202511",
+                      "title": "11月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202511/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202510",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202510/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202509",
+                      "title": "9月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202509/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202508",
+                      "title": "8月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202508/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "toz202506",
+                      "title": "6月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/toz202506/{z}/{x}/{y}.geojson",
+                      "maxNativeZoom": 2,
+                      "cocotile": false
+                    },
                     {
                       "type": "Layer",
                       "id": "toz202503",
@@ -4702,9 +5221,79 @@
                 },
                 {
                   "type": "LayerGroup",
+                  "title": "2026年更新情報",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2026_10",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2026_10/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2026_07",
+                      "title": "7月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2026_07/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2026_04",
+                      "title": "4月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2026_04/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2026_01",
+                      "title": "1月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2026_01/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
                   "title": "2025年更新情報",
                   "toggleall": false,
                   "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2025_10",
+                      "title": "10月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2025_10/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2025_07",
+                      "title": "7月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2025_07/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_update_2025_04",
+                      "title": "4月更新",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_update_2025_04/{z}/{x}/{y}.png",
+                      "cocotile": true,
+                      "minZoom": 4,
+                      "maxZoom": 12
+                    },
                     {
                       "type": "Layer",
                       "id": "fgd_update_2025_01",
@@ -5259,6 +5848,134 @@
                 },
                 {
                   "type": "LayerGroup",
+                  "title": "2026年7月更新",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem1a_update_2026_07",
+                      "title": "1ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem1a_update_2026_07/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5a_update_2026_07",
+                      "title": "5ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5a_update_2026_07/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
+                  "title": "2026年2月更新",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem1a_update_2026_02",
+                      "title": "1ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem1a_update_2026_02/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5a_update_2026_02",
+                      "title": "5ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5a_update_2026_02/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5b_update_2026_02",
+                      "title": "5ｍメッシュDEM（写真測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5b_update_2026_02/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
+                  "title": "2025年10月更新",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem1a_update_2025_10",
+                      "title": "1ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem1a_update_2025_10/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5a_update_2025_10",
+                      "title": "5ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5a_update_2025_10/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
+                  "title": "2025年7月更新",
+                  "toggleall": false,
+                  "entries": [
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem1a_update_2025_07",
+                      "title": "1ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem1a_update_2025_07/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5a_update_2025_07",
+                      "title": "5ｍメッシュDEM（航空レーザ測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5a_update_2025_07/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    },
+                    {
+                      "type": "Layer",
+                      "id": "fgd_dem5b_update_2025_07",
+                      "title": "5ｍメッシュDEM（写真測量）",
+                      "url": "https://maps.gsi.go.jp/xyz/fgd_dem5b_update_2025_07/{z}/{x}/{y}.geojson",
+                      "cocotile": true,
+                      "minZoom": 2,
+                      "maxZoom": 14,
+                      "maxNativeZoom": 2
+                    }
+                  ]
+                },
+                {
+                  "type": "LayerGroup",
                   "title": "2025年3月更新",
                   "toggleall": false,
                   "entries": [
@@ -5530,23 +6247,23 @@
               "type": "Layer",
               "id": "st25000",
               "title": "数値地図（国土基本情報）の更新情報",
-              "url": "https://djbm.gsi.go.jp/djbm/updatetile/data/st25000/{z}/{x}/{y}.geojson",
+              "url": "https://dkgd.gsi.go.jp/djbm/updatetile/data/st25000/{z}/{x}/{y}.geojson",
               "cocotile": true,
               "minZoom": 2,
               "maxZoom": 13,
               "maxNativeZoom": 2,
-              "html": "<div class=\"gsi_layerinfo_title\">数値地図（国土基本情報）の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">数値地図（国土基本情報）の図郭を表示します。<br>地図上をクリックすると、コード、図名（漢字）、更新年月日が表示されます。</div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40027.html\" target=\"_blank\">数値地図（国土基本情報）サイト</a></div>"
+              "html": "<div class=\"gsi_layerinfo_title\">数値地図（国土基本情報）の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">数値地図（国土基本情報）の図郭を表示します。<br>地図上をクリックすると、コード、図名（漢字）、更新年月日、３次元データの有無が表示されます。<br>青色のメッシュには３次元データが含まれています。</div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40027.html\" target=\"_blank\">数値地図（国土基本情報）サイト</a></div>"
             },
             {
               "type": "Layer",
               "id": "dt25000",
               "title": "電子地形図25000の更新情報",
-              "url": "https://djbm.gsi.go.jp/djbm/updatetile/data/dt25000/{z}/{x}/{y}.geojson",
+              "url": "https://dkgd.gsi.go.jp/djbm/updatetile/data/dt25000/{z}/{x}/{y}.geojson",
               "cocotile": true,
               "minZoom": 2,
               "maxZoom": 13,
               "maxNativeZoom": 2,
-              "html": "<div class=\"gsi_layerinfo_title\">電子地形図25000の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">電子地形図25000の図郭を表示します。<br>地図上をクリックすると、コード、図名（漢字）、更新年月日が表示されます。</div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40030.html\" target=\"_blank\">電子地形図25000サイト</a></div>"
+              "html": "<div class=\"gsi_layerinfo_title\">電子地形図25000の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">電子地形図25000の図郭を表示します。<br>地図上をクリックすると、コード、図名（漢字）、更新年月日が表示されます。<br><br><div class=\"gsi_layerinfo_kaisetu\">更新日リスト：<a href=\"https://dkgd.gsi.go.jp/djbm/updatetile/data/list/list.pdf\" target=\"_blank\">PDF</a>　<a href=\"https://dkgd.gsi.go.jp/djbm/updatetile/data/list/list.csv\" target=\"_blank\">CSV</a></div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40030.html\" target=\"_blank\">電子地形図25000サイト</a></div>"
             },
             {
               "type": "Layer",
@@ -5554,23 +6271,34 @@
               "title": "電子地形図50000の更新情報",
               "url": "https://maps.gsi.go.jp/xyz/denshichikeizu50000/{z}/{x}/{y}.geojson",
               "cocotile": true,
-              "minZoom": 5,
+              "minZoom": 8,
               "maxZoom": 18,
               "maxNativeZoom": 2,
               "html": "<div class=\"gsi_layerinfo_title\">電子地形図50000の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">電子地形図50000の図郭と提供範囲を表示します。<br>地図上をクリックすると、コード、図名(漢字)、図名(よみ)、発行年月日が表示されます。</div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/chizuhensyu/chizuhensyu41036.html\" target=\"_blank\">電子地形図50000サイト</a></div>"
             },
             {
+              "type": "Layer",
+              "id": "denshichikeizu200000",
+              "title": "電子地形図20万等の更新情報",
+              "url": "https://maps.gsi.go.jp/xyz/denshichikeizu200000/{z}/{x}/{y}.geojson",
+              "cocotile": true,
+              "minZoom": 5,
+              "maxZoom": 13,
+              "maxNativeZoom": 2,
+              "html": "<div class=\"gsi_layerinfo_title\">電子地形図20万等の更新情報</div><div class=\"gsi_layerinfo_kaisetu\">電子地形図20万、数値地図（国土基本情報20万）の図郭と提供範囲を表示します。<br>地図上をクリックすると、代表１次メッシュ、図名、発行年月日、調製年月が表示されます。</div><br><div class=\"gsi_layerinfo_kaisetu\"><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40085.html\" target=\"_blank\">電子地形図20万サイト</a><br><a href=\"https://www.gsi.go.jp/kibanjoho/kibanjoho40082.html\" target=\"_blank\">数値地図（国土基本情報20万）サイト</a></div>"
+            },
+            {
               "type": "LayerGroup",
-              "title": "点群データの提供情報",
-              "html": "<div class='layer_text'><p>点群データを提供した地域を年月別に表示します。</p></div>",
+              "title": "点群データの更新情報",
+              "html": "<div class='layer_text'><p>点群データを更新した地域を年月別に表示します。</p></div>",
               "toggleall": false,
               "entries": [
               	{
                   "type": "LayerGroup",
-                  "title": "点群データ（航空レーザ測量）の<br>提供地域と作業年度",
+                  "title": "点群データ（航空レーザ測量）の<br>刊行範囲と作業年度",
                   "id": "3d_pcd_area_dtil",
                   "toggleall": false,
-                  "html": "<div class=\"gsi_layerinfo_title\">点群データ（航空レーザ測量）<br>提供範囲と作業年度</div><div class=\"gsi_layerinfo_kaisetu\"><div>航空レーザ測量により整備した点群データの提供範囲と作業年度を表示します。<br><ul><li>ズーム：5～11<br>点群データの提供範囲（概略）</li><li>ズーム：12～14<br>点群データの提供範囲（詳細）と作業年度等</li></ul></div><a target=\"_blank\" href=\"https://www.gsi.go.jp/gazochosa/tengun.html\">点群データサイト</a></div>",
+                  "html": "<div class=\"gsi_layerinfo_title\">点群データ（航空レーザ測量）<br>刊行範囲と作業年度</div><div class=\"gsi_layerinfo_kaisetu\"><div>航空レーザ測量により整備した点群データの刊行範囲と作業年度を表示します。<br><ul><li>ズーム：5～11<br>点群データの刊行範囲（概略）</li><li>ズーム：12～14<br>点群データの刊行範囲（詳細）と作業年度等</li></ul></div><a target=\"_blank\" href=\"https://www.gsi.go.jp/gazochosa/tengun.html\">点群データサイト</a></div>",
                   "entries": [
                     {
                       "type": "Layer",
@@ -5596,8 +6324,68 @@
                 },
                 {
                   "type": "Layer",
+                  "id": "3d_pcd_update_2026_12",
+                  "title": "2026年12月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2026_12/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
+                  "id": "3d_pcd_update_2026_09",
+                  "title": "2026年9月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2026_09/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
+                  "id": "3d_pcd_update_2026_07",
+                  "title": "2026年7月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2026_07/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
+                  "id": "3d_pcd_update_2026_03",
+                  "title": "2026年3月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2026_03/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
+                  "id": "3d_pcd_update_2025_11",
+                  "title": "2025年11月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2025_11/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
+                  "id": "3d_pcd_update_2025_07",
+                  "title": "2025年7月刊行",
+                  "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2025_07/{z}/{x}/{y}.geojson",
+                  "cocotile": true,
+                  "minZoom": 2,
+                  "maxZoom": 14,
+                  "maxNativeZoom": 2
+                },
+                {
+                  "type": "Layer",
                   "id": "3d_pcd_update_2025_02",
-                  "title": "2025年2月提供",
+                  "title": "2025年2月刊行",
                   "url": "https://maps.gsi.go.jp/xyz/3d_pcd_update_2025_02/{z}/{x}/{y}.geojson",
                   "cocotile": true,
                   "minZoom": 2,

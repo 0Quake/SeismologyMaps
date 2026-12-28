@@ -569,16 +569,16 @@ GSI.TEXT.GEOLOCATION.ERROR = {
 
 GSI.TEXT.EVAC = {};
 GSI.TEXT.EVAC.KIYAKU = '最新の状況などは当該市町村にご確認ください。';
-GSI.TEXT.EVAC.KIYAKULINK = '<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="blank">「指定緊急避難場所」について</a>　<a href="https://disaportal.gsi.go.jp/hinanbasho/koukaidate.html" target="blank">市町村別公開日・更新日一覧</a>';
+GSI.TEXT.EVAC.KIYAKULINK = '<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="blank">「指定緊急避難場所」について</a>　<a href="https://hinanmap.gsi.go.jp/index.html" target="blank">市町村別公開日・更新日一覧</a>';
 GSI.TEXT.EVAC.CONFIRMTOP = '地震学地図及び重ねるハザードマップに掲載されている指定緊急避難場所データ（以下、「本データ」といいます）を利用される場合は、<a href="https://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html" target="blank">国土地理院コンテンツ利用規約</a>のほか、以下のご利用上の注意をご確認いただき、内容に同意された場合のみご利用ください。';
 GSI.TEXT.EVAC.ATTENTION = '【ご利用上の注意】';
-GSI.TEXT.EVAC.CONFIRMITEM1 = '本データは、災害対策基本法第49条の4に基づき市町村長が指定した指定緊急避難場所の情報を各市町村に提供いただき、当該市町村に確認の上、地図上に表示したものです。<span style="font-weight:bold; color:#ff0000;">最新かつ詳細の状況などは必ず当該市町村にご確認ください。</span>';
-GSI.TEXT.EVAC.CONFIRMITEM2 = '本データを、ダウンロードや印刷等を行い本サーバ外で利用される場合は、本データの更新にあわせて最新の情報をご利用ください（参照：<a href="https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html" target="blank">市町村別公開日・更新日一覧</a>）。';
-GSI.TEXT.EVAC.CONFIRMITEM3 = '指定緊急避難場所は、災害種別ごとに指定されています。本データをダウンロードや印刷等を行い本サーバ外で利用される場合、指定された災害種別を利用者が正確に理解できるよう、十分にご留意ください。';
+GSI.TEXT.EVAC.CONFIRMITEM1 = '本データは、災害対策基本法第49条の4に基づき市町村長が指定した指定緊急避難場所の情報を各市町村に提供いただき、当該市町村に確認の上、地図上に表示したものです。なお、最新でない場合や未掲載の場合があるため、<span style="font-weight:bold; color:#ff0000;">最新かつ詳細の状況などは必ず当該市町村にご確認ください。</span>';
+GSI.TEXT.EVAC.CONFIRMITEM2 = '本データを、ダウンロードや印刷等を行い国土地理院サーバ外で利用される場合は、本データの更新にあわせて最新の情報をご利用ください（参照：<a href="https://hinanmap.gsi.go.jp/index.html" target="blank">市町村別公開日・更新日一覧</a>）。';
+GSI.TEXT.EVAC.CONFIRMITEM3 = '指定緊急避難場所は、災害種別ごとに指定されています。本データをダウンロードや印刷等を行い国土地理院サーバ外で利用される場合、指定された災害種別を利用者が正確に理解できるよう、十分にご留意ください。';
 GSI.TEXT.EVAC.ATTENTIONDATA = '【データについて】';
 GSI.TEXT.EVAC.DATAITEM1 = '<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho.html" target="blank">「指定緊急避難場所」について</a>';
 GSI.TEXT.EVAC.DATAITEM2 = '<a href="https://www.gsi.go.jp/bousaichiri/hinanbasho-help.html" target="blank">利用方法</a>';
-GSI.TEXT.EVAC.DATAITEM3 = '<a href="https://hinan.gsi.go.jp/hinanjocjp/hinanbasho/koukaidate.html" target="blank">市町村別公開日・更新日一覧</a>';
+GSI.TEXT.EVAC.DATAITEM3 = '<a href="https://hinanmap.gsi.go.jp/index.html" target="blank">市町村別公開日・更新日一覧</a>';
 GSI.TEXT.EVAC.DATAITEM5 = '<a href="https://geoinfo2.gsi.go.jp/contact/Inquiry2.aspx?pcode=1004&bcode=100411&mcode=10041101" target="blank">お問い合わせ</a>';
 
 
@@ -9366,9 +9366,10 @@ GLOBE.MAP = {
       // ポリゴン(円含む)----------------------
     } else if (entity._polygon != undefined) {
       var hierarchy = entity._polygon._hierarchy._value;
-      var color = entity._polygon._material._color._value;
-      var strokeColor = entity._polygon._outlineColor._value;
-      var strokeWidth = entity._polygon._outlineWidth._value;
+      // スタイル未定義の場合は既定値を使用
+      var color = (entity._polygon._material != undefined && entity._polygon._material._color != undefined ? entity._polygon._material._color._value : Cesium.Color.WHITE);
+      var strokeColor = (entity._polygon._outlineColor != undefined ? entity._polygon._outlineColor._value : Cesium.Color.WHITE);
+      var strokeWidth = (entity._polygon._outlineWidth != undefined ? entity._polygon._outlineWidth._value : 1);
 
       // 緯度経度を配列に入れる
       var positions = hierarchy.positions;
@@ -10359,13 +10360,11 @@ GLOBE.MAP = {
       $("<dummygsiglobestyle>dummy</dummygsiglobestyle>").prependTo($styleParent);
 
       // ダミー生成 (styleUrl)
+      // Placemark直下のinline Styleは削除せず残す（KML仕様どおりinlineが優先され、
+      // 既定スタイルはinlineに無い属性のみ補完される） refs #166
       $(kml).find("Placemark").each(function (index, element) {
         $("<dummygsiglobestyleurl>dummy</dummygsiglobestyleurl>").prependTo($(element));
       });
-
-
-      // 無効な要素を削除
-      $(kml).find("Placemark > Style").remove();
 
 
       // 既定のスタイル
@@ -10395,6 +10394,31 @@ GLOBE.MAP = {
 
       kml = $.parseXML(textKml);
     }
+
+    // 塗り色の解釈を2Dに合わせる（<fill>は解釈せず、色が無ければ線色のopacity 0.2）refs #166
+    var kmlNs = kml.documentElement.namespaceURI;
+    $(kml).find("Style").each(function(index, element){
+      $(element).find("PolyStyle > fill").remove();
+
+      var polyStyle = $(element).children("PolyStyle")[0];
+      var polyColor = ( polyStyle ? $(polyStyle).children("color") : null );
+      if ( polyColor && polyColor[0] && polyColor.text() )
+      {
+        return;
+      }
+
+      var lineColor = $(element).find("LineStyle > color").text();
+      var fillColor = ( lineColor && lineColor.length == 8 ? "33" + lineColor.substring(2) : "33ff8833" );
+
+      if ( !polyStyle )
+      {
+        polyStyle = ( kmlNs ? kml.createElementNS(kmlNs, "PolyStyle") : kml.createElement("PolyStyle") );
+        element.appendChild(polyStyle);
+      }
+      var colorElement = ( kmlNs ? kml.createElementNS(kmlNs, "color") : kml.createElement("color") );
+      colorElement.textContent = fillColor;
+      polyStyle.appendChild(colorElement);
+    });
 
     return kml;
   },
@@ -14930,29 +14954,6 @@ GSI.MapLayerList = MA.Class.extend({
           "なお、この情報には誤差が含まれている場合があります。また空港等の敷地については工事等により変更がある場合がありますので、境界付近等正確な空域については空港等の管理者に確認願います。<br>" +
           "詳細については、<a target='_blank' href='http://www.mlit.go.jp/koku/koku_tk10_000003.html'>国土交通省ホームページ</a>で確認してください。"
         jConfirm2(mes, '留意事項', 480, function (r) {
-          if (r) {
-            KARI.append(info, noFinishMove, isHide, 1);
-          }
-        });
-        return;
-      }
-    }
-    if ((info.id == "red") ||
-      (info.id == "20180906hokkaido_atsuma_sekishoku") ||
-      (info.id == "tarumaered") ||
-      (info.id == "20180130_kusatsushiranesan_sekishokurittai") ||
-      (info.id == "20180309_sekisyokurittai_kirishima") ||
-      (info.id == "kuchinoerabured") ||
-      (info.id == "2018_sekisyokurittai_azumayama") ||
-      (info.id == "20190121_sekisyokurittai_kusatsushiranesan") ||
-      (info.id == "20190121_olsorittai_kusatsushiranesan") ||
-      (info.id == "miyakejimared") ||
-      (info.id == "20190807asama_sekisyoku") ||
-      (info.id == "oosimared")
-    ) {
-      if (Confirm_FLAG == null) {
-        var KARI = this;
-        jConfirm2("赤色立体地図はアジア航測株式会社の特許（第3670274号等）を使用して作成したものです。赤色立体地図を利用される場合は、<a target='_blank' href='http://www.gsi.go.jp/kikakuchousei/kikakuchousei40182.html'>国土地理院コンテンツ利用規約</a>に記載のとおり、<a target='_blank' href='https://www.rrim.jp/researcher/'>アジア航測株式会社の許諾条件</a>を確認してご利用下さい。", 'ご利用上の注意', 480, function (r) {
           if (r) {
             KARI.append(info, noFinishMove, isHide, 1);
           }

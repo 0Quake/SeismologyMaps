@@ -341,10 +341,127 @@
     geojsonLayer._customRasterLoadingDone = null;
   }
 
+  var sharedCanvasRenderer = null;
+
+  function getSharedCanvasRenderer() {
+    if (!sharedCanvasRenderer && L.canvas) {
+      sharedCanvasRenderer = L.canvas({ padding: 0.5 });
+    }
+    return sharedCanvasRenderer;
+  }
+
+  function isStationLayerUrl(url) {
+    return typeof url === "string" && url.indexOf("sources/station/") === 0;
+  }
+
+  function extractUnderscoreOptions(props) {
+    var options = {};
+    for (var key in props) {
+      if (!Object.prototype.hasOwnProperty.call(props, key)) continue;
+      if (!props[key] && props[key] !== 0) continue;
+      if (key !== "" && key.charAt(0) === "_" && key !== "_markerType") {
+        options[key.slice(1)] = props[key];
+      }
+    }
+    return options;
+  }
+
+  function hasPopupContent(props) {
+    if (!props) return false;
+    if (props.name || props.description) return true;
+    var special = (typeof CONFIG !== "undefined" && CONFIG.GEOJSONSPECIALKEYS) || {};
+    for (var key in props) {
+      if (!Object.prototype.hasOwnProperty.call(props, key)) continue;
+      if (key !== "" && key !== "name" && !special[key]) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  function buildPopupContent(feature) {
+    var props = feature && feature.properties;
+    if (!props) return "";
+
+    var popupContent = "";
+    if (props.name) {
+      popupContent += "<h2>" + GSI.Utils.encodeHTML(props.name) + "</h2>";
+    }
+
+    if (props.description) {
+      popupContent += props.description;
+    } else {
+      var special = (typeof CONFIG !== "undefined" && CONFIG.GEOJSONSPECIALKEYS) || {};
+      var table = "";
+      for (var key in props) {
+        if (!Object.prototype.hasOwnProperty.call(props, key)) continue;
+        if (key === "" || key === "name" || special[key]) continue;
+
+        var featureValue = props[key] ? props[key] : "";
+        var displayKey = key && key.replace ? key.replace(/\n/g, "<br>") : key;
+        var displayVal = featureValue && featureValue.replace ? featureValue.replace(/\n/g, "<br>") : featureValue;
+
+        table += "<tr><td>" + displayKey + "</td><td>" + displayVal + "</td></tr>";
+      }
+      if (table !== "") {
+        popupContent += "<table>" + table + "</table>";
+      }
+    }
+    return popupContent;
+  }
+
   var origLoad = GSI.GeoJSON.prototype._load;
   var origOnAdd = GSI.GeoJSON.prototype.onAdd;
   var origOnRemove = GSI.GeoJSON.prototype.onRemove;
   var origSetOpacity = GSI.GeoJSON.prototype.setOpacity;
+  var origPointToLayer = GSI.GeoJSON.prototype.onPointToLayer;
+  var origOnEachFeature = GSI.GeoJSON.prototype.onEachFeature;
+
+  GSI.GeoJSON.prototype.onPointToLayer = function (feature, latlng) {
+    var props = feature && feature.properties;
+    var renderer = getSharedCanvasRenderer();
+
+    if (props && props._markerType === "CircleMarker") {
+      var circleOpts = extractUnderscoreOptions(props);
+      if (renderer) circleOpts.renderer = renderer;
+      var marker = L.circleMarker(latlng, circleOpts);
+      if (circleOpts.radius != null) {
+        marker.setRadius(circleOpts.radius);
+      }
+      return marker;
+    }
+
+    if (isStationLayerUrl(this.url) && (!props || (!props._markerType && !props._iconUrl))) {
+      var stationOpts = {
+        radius: 3.5,
+        stroke: true,
+        color: "#222",
+        weight: 0.8,
+        opacity: 0.9,
+        fill: true,
+        fillColor: "#1f78b4",
+        fillOpacity: 0.8
+      };
+      if (renderer) stationOpts.renderer = renderer;
+      return L.circleMarker(latlng, stationOpts);
+    }
+
+    return origPointToLayer.call(this, feature, latlng);
+  };
+
+  GSI.GeoJSON.prototype.onEachFeature = function (feature, layer) {
+    var props = feature && feature.properties;
+    if (!hasPopupContent(props)) return;
+    if (layer && typeof layer.bindPopup === "function") {
+      layer.bindPopup(function () {
+        return buildPopupContent(feature);
+      }, {
+        maxWidth: 5000
+      });
+    } else if (origOnEachFeature) {
+      origOnEachFeature.call(this, feature, layer);
+    }
+  };
 
   GSI.GeoJSON.prototype._load = function () {
     var self = this;

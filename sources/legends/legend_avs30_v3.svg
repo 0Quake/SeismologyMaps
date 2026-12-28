@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="116" viewBox="0 0 480 116">
+  <defs>
+    <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0.00%" stop-color="rgb(0,0,240)"/>
+      <stop offset="16.00%" stop-color="rgb(0,80,255)"/>
+      <stop offset="32.00%" stop-color="rgb(0,200,190)"/>
+      <stop offset="48.00%" stop-color="rgb(60,235,60)"/>
+      <stop offset="64.00%" stop-color="rgb(240,255,0)"/>
+      <stop offset="78.00%" stop-color="rgb(255,165,0)"/>
+      <stop offset="90.00%" stop-color="rgb(255,36,0)"/>
+      <stop offset="100.00%" stop-color="rgb(215,0,0)"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="480" height="116" rx="8" fill="rgba(255,255,255,0.92)"/>
+  <text x="240.0" y="30" text-anchor="middle" fill="#111" font-size="24" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">AVS30 (m/s)</text>
+  <rect x="24" y="44" width="432" height="30" rx="3" fill="url(#grad)" stroke="#111" stroke-width="2"/>
+  <line x1="24.0" y1="74" x2="24.0" y2="81" stroke="#111" stroke-width="2"/>
+  <line x1="132.5" y1="74" x2="132.5" y2="81" stroke="#111" stroke-width="2"/>
+  <line x1="256.2" y1="74" x2="256.2" y2="81" stroke="#111" stroke-width="2"/>
+  <line x1="362.2" y1="74" x2="362.2" y2="81" stroke="#111" stroke-width="2"/>
+  <line x1="456.0" y1="74" x2="456.0" y2="81" stroke="#111" stroke-width="2"/>
+  <text x="24.0" y="104" text-anchor="start" fill="#111" font-size="22" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">1500</text>
+  <text x="132.5" y="104" text-anchor="middle" fill="#111" font-size="22" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">760</text>
+  <text x="256.2" y="104" text-anchor="middle" fill="#111" font-size="22" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">350</text>
+  <text x="362.2" y="104" text-anchor="middle" fill="#111" font-size="22" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">180</text>
+  <text x="456.0" y="104" text-anchor="end" fill="#111" font-size="22" style="font-family:'Noto Sans JP','NotoSansJP-Medium',sans-serif;font-weight:500;">100</text>
+</svg>

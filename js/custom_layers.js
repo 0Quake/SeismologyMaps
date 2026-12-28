@@ -16,15 +16,31 @@
   var RASTER_LAYERS = {
     "sources/blank4.geojson": {
       id: "PAC_3d",
-      url: "sources/plate_3d/pac.mbtiles",
+      type: "pmtiles",
+      url: "/tiles/tiles-v1/pac_depth.pmtiles",
       minNativeZoom: 0,
-      maxNativeZoom: 6
+      maxNativeZoom: 7
     },
     "sources/blank5.geojson": {
       id: "PHS_3d",
-      url: "sources/plate_3d/phs.mbtiles",
+      type: "pmtiles",
+      url: "/tiles/tiles-v1/phs_depth.pmtiles",
       minNativeZoom: 0,
-      maxNativeZoom: 6
+      maxNativeZoom: 7
+    },
+    "sources/blank6.geojson": {
+      id: "gsi_avs",
+      type: "pmtiles",
+      url: "/tiles/tiles-v1/gsi_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
+    "sources/blank7.geojson": {
+      id: "usgs_avs_mosaic",
+      type: "pmtiles",
+      url: "/tiles/tiles-v1/usgs_avs30_mosaic.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 7
     }
   };
 
@@ -82,7 +98,7 @@
       hue = 60;
     } else if (dep <= 100) {
       hue = 60 + 60 * ((dep - 50) / 50);
-      light = 50 + 25 * ((50 - dep) / 100);
+      light = 50 + 25 * ((50 - dep) / 50);
     } else if (dep <= 200) {
       hue = 120 + 90 * ((dep - 100) / 100);
       light = 25 - 30 * ((100 - dep) / 100);
@@ -293,7 +309,7 @@
 
   function ensureRasterLayer(geojsonLayer, map) {
     var cfg = RASTER_LAYERS[geojsonLayer.url];
-    if (!cfg || !L.tileLayer || !L.tileLayer.mbTiles || !map) return false;
+    if (!cfg || !map) return false;
 
     if (!geojsonLayer._customRasterLayer) {
       var loadingDone = false;
@@ -304,20 +320,46 @@
         }
       };
 
-      beginLoading();
-      var rasterLayer = L.tileLayer.mbTiles(cfg.url, {
-        minZoom: 0,
-        maxZoom: 18,
-        minNativeZoom: cfg.minNativeZoom,
-        maxNativeZoom: cfg.maxNativeZoom,
-        opacity: geojsonLayer.opacity != null ? geojsonLayer.opacity : 1
-      });
-      rasterLayer.on("load", function () {
-        rasterLayer.options.maxZoom = 18;
-        finishLoading();
-      });
-      rasterLayer.on("databaseerror", finishLoading);
-      rasterLayer.on("remove", finishLoading);
+      var rasterLayer = null;
+      var initialOpacity = geojsonLayer.opacity != null ? geojsonLayer.opacity : 1;
+
+      if (cfg.type === "pmtiles") {
+        if (typeof pmtiles === "undefined" || !pmtiles.PMTiles || !pmtiles.leafletRasterLayer) {
+          if (window.console && console.error) {
+            console.error("pmtiles library is not loaded:", cfg.url);
+          }
+          return false;
+        }
+        var archive = new pmtiles.PMTiles(cfg.url);
+        rasterLayer = pmtiles.leafletRasterLayer(archive, {
+          minZoom: 0,
+          maxZoom: 18,
+          minNativeZoom: cfg.minNativeZoom,
+          maxNativeZoom: cfg.maxNativeZoom,
+          opacity: initialOpacity,
+          errorTileUrl: ""
+        });
+        rasterLayer.on("load", finishLoading);
+        rasterLayer.on("remove", finishLoading);
+      } else if (L.tileLayer && L.tileLayer.mbTiles) {
+        beginLoading();
+        rasterLayer = L.tileLayer.mbTiles(cfg.url, {
+          minZoom: 0,
+          maxZoom: 18,
+          minNativeZoom: cfg.minNativeZoom,
+          maxNativeZoom: cfg.maxNativeZoom,
+          opacity: initialOpacity
+        });
+        rasterLayer.on("load", function () {
+          rasterLayer.options.maxZoom = 18;
+          finishLoading();
+        });
+        rasterLayer.on("databaseerror", finishLoading);
+        rasterLayer.on("remove", finishLoading);
+      } else {
+        return false;
+      }
+
       geojsonLayer._customRasterLayer = rasterLayer;
       geojsonLayer._customRasterLoadingDone = finishLoading;
     }
@@ -528,4 +570,268 @@
       this._customRasterLayer.setOpacity(opacity);
     }
   };
+
+  /* ------------------------------------------------------------------
+   * In-map collapsible legend panel (deduplicated by legendUrl)
+   * ------------------------------------------------------------------ */
+  var LEGEND_IMAGE_EXT_RE = /\.(svg|png|jpe?g|gif|webp)$/i;
+  var legendPanel = null;
+  var legendToggleBtn = null;
+  var legendCountEl = null;
+  var legendBodyEl = null;
+  var legendCollapsed = false;
+  var legendUpdateTimer = null;
+  var legendLastSignature = "";
+  var boundLayerList = null;
+
+  function normalizeLegendUrl(url) {
+    if (typeof url !== "string") return "";
+    return url.trim();
+  }
+
+  function isImageLegendUrl(url) {
+    var clean = url.split(/[?#]/)[0];
+    return LEGEND_IMAGE_EXT_RE.test(clean);
+  }
+
+  function getActiveLegendGroups(mapLayerList) {
+    var groups = [];
+    var byUrl = Object.create(null);
+    if (!mapLayerList) return groups;
+
+    var lists = [];
+    if (typeof mapLayerList.getTileList === "function") {
+      lists.push(mapLayerList.getTileList() || []);
+    }
+    if (typeof mapLayerList.getList === "function") {
+      lists.push(mapLayerList.getList() || []);
+    }
+
+    for (var l = 0; l < lists.length; l++) {
+      var list = lists[l];
+      for (var i = 0; i < list.length; i++) {
+        var info = list[i];
+        if (!info || !info._visibleInfo || info._visibleInfo._isHidden) continue;
+        var url = normalizeLegendUrl(info.legendUrl);
+        if (!url) continue;
+
+        var title = info.title || info.id || "凡例";
+        if (!byUrl[url]) {
+          byUrl[url] = {
+            url: url,
+            titles: [title],
+            isImage: isImageLegendUrl(url)
+          };
+          groups.push(byUrl[url]);
+        } else if (byUrl[url].titles.indexOf(title) === -1) {
+          byUrl[url].titles.push(title);
+        }
+      }
+    }
+
+    return groups;
+  }
+
+  function stopEventPropagation(el) {
+    if (typeof L !== "undefined" && L.DomEvent) {
+      L.DomEvent.disableClickPropagation(el);
+      L.DomEvent.disableScrollPropagation(el);
+    } else {
+      el.addEventListener("wheel", function (e) { e.stopPropagation(); }, { passive: true });
+      el.addEventListener("mousedown", function (e) { e.stopPropagation(); });
+      el.addEventListener("dblclick", function (e) { e.stopPropagation(); });
+      el.addEventListener("touchstart", function (e) { e.stopPropagation(); }, { passive: true });
+    }
+  }
+
+  function setLegendCollapsed(collapsed) {
+    legendCollapsed = !!collapsed;
+    if (!legendPanel || !legendToggleBtn || !legendBodyEl) return;
+    legendPanel.classList.toggle("is-collapsed", legendCollapsed);
+    legendToggleBtn.setAttribute("aria-expanded", legendCollapsed ? "false" : "true");
+    legendBodyEl.hidden = legendCollapsed;
+  }
+
+  function ensureLegendPanel() {
+    if (legendPanel) return legendPanel;
+    if (!document.body) return null;
+
+    var panel = document.createElement("aside");
+    panel.id = "seismapsLegendPanel";
+    panel.className = "seismaps-legend-panel";
+    panel.setAttribute("aria-label", "表示中レイヤーの凡例");
+    panel.hidden = true;
+
+    var toggleBtn = document.createElement("button");
+    toggleBtn.type = "button";
+    toggleBtn.className = "seismaps-legend-header";
+    toggleBtn.setAttribute("aria-expanded", "true");
+    toggleBtn.setAttribute("aria-controls", "seismapsLegendBody");
+
+    var headerLabel = document.createElement("span");
+    headerLabel.className = "seismaps-legend-heading";
+    headerLabel.textContent = "凡例";
+
+    var countEl = document.createElement("span");
+    countEl.className = "seismaps-legend-count";
+    countEl.textContent = "0";
+    headerLabel.appendChild(countEl);
+
+    var caret = document.createElement("span");
+    caret.className = "seismaps-legend-caret";
+    caret.setAttribute("aria-hidden", "true");
+
+    toggleBtn.appendChild(headerLabel);
+    toggleBtn.appendChild(caret);
+
+    toggleBtn.addEventListener("click", function () {
+      setLegendCollapsed(!legendCollapsed);
+    });
+
+    var body = document.createElement("div");
+    body.id = "seismapsLegendBody";
+    body.className = "seismaps-legend-body";
+
+    panel.appendChild(toggleBtn);
+    panel.appendChild(body);
+    stopEventPropagation(panel);
+
+    document.body.appendChild(panel);
+
+    legendPanel = panel;
+    legendToggleBtn = toggleBtn;
+    legendCountEl = countEl;
+    legendBodyEl = body;
+    return panel;
+  }
+
+  function buildLegendSignature(groups) {
+    var parts = [];
+    for (var i = 0; i < groups.length; i++) {
+      parts.push(groups[i].url + "::" + groups[i].titles.join("|"));
+    }
+    return parts.join("\n");
+  }
+
+  function createLegendItemElement(group) {
+    var item = document.createElement("section");
+    item.className = "seismaps-legend-item";
+
+    var titleEl = document.createElement("div");
+    titleEl.className = "seismaps-legend-item-title";
+    titleEl.textContent = group.titles.join(" / ");
+    titleEl.title = group.titles.join(" / ");
+    item.appendChild(titleEl);
+
+    var link = document.createElement("a");
+    link.href = group.url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    if (group.isImage) {
+      link.className = "seismaps-legend-image-link";
+      var img = document.createElement("img");
+      img.className = "seismaps-legend-image";
+      img.src = group.url;
+      img.alt = group.titles.join(" / ") + " の凡例";
+      img.loading = "lazy";
+      img.addEventListener("error", function () {
+        if (!img.parentNode) return;
+        link.className = "seismaps-legend-text-link";
+        link.textContent = "凡例を開く（別タブ）";
+      });
+      link.appendChild(img);
+    } else {
+      link.className = "seismaps-legend-text-link";
+      link.textContent = "凡例を開く（別タブ）";
+    }
+
+    item.appendChild(link);
+    return item;
+  }
+
+  function renderLegendPanel() {
+    if (!boundLayerList) return;
+    var groups = getActiveLegendGroups(boundLayerList);
+    var panel = ensureLegendPanel();
+    if (!panel) return;
+
+    if (groups.length === 0) {
+      panel.hidden = true;
+      legendLastSignature = "";
+      legendBodyEl.innerHTML = "";
+      return;
+    }
+
+    var signature = buildLegendSignature(groups);
+    if (signature !== legendLastSignature) {
+      legendLastSignature = signature;
+      legendBodyEl.innerHTML = "";
+      var frag = document.createDocumentFragment();
+      for (var i = 0; i < groups.length; i++) {
+        frag.appendChild(createLegendItemElement(groups[i]));
+      }
+      legendBodyEl.appendChild(frag);
+    }
+
+    legendCountEl.textContent = String(groups.length);
+    setLegendCollapsed(legendCollapsed);
+    panel.hidden = false;
+  }
+
+  function scheduleLegendUpdate() {
+    if (legendUpdateTimer !== null) {
+      clearTimeout(legendUpdateTimer);
+    }
+    legendUpdateTimer = setTimeout(function () {
+      legendUpdateTimer = null;
+      renderLegendPanel();
+    }, 0);
+  }
+
+  function bindLegendToLayerList(mapLayerList) {
+    if (!mapLayerList || boundLayerList) return;
+    // Skip secondary comparison map instances if the main map is already initialized
+    if (
+      GSI.GLOBALS &&
+      GSI.GLOBALS.gsimaps &&
+      GSI.GLOBALS.gsimaps._mainMap &&
+      GSI.GLOBALS.gsimaps._mainMap._mapLayerList &&
+      GSI.GLOBALS.gsimaps._mainMap._mapLayerList !== mapLayerList
+    ) {
+      return;
+    }
+
+    boundLayerList = mapLayerList;
+    if (typeof mapLayerList.on === "function") {
+      mapLayerList.on("change visiblechange", scheduleLegendUpdate);
+    }
+    if (mapLayerList.map && typeof mapLayerList.map.on === "function") {
+      mapLayerList.map.on("layeradd layerremove", scheduleLegendUpdate);
+    }
+    scheduleLegendUpdate();
+  }
+
+  if (GSI.MapLayerList && GSI.MapLayerList.prototype && GSI.MapLayerList.prototype.initialize) {
+    var origMapLayerListInit = GSI.MapLayerList.prototype.initialize;
+    GSI.MapLayerList.prototype.initialize = function () {
+      var result = origMapLayerListInit.apply(this, arguments);
+      bindLegendToLayerList(this);
+      return result;
+    };
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () {
+      if (GSI.GLOBALS && GSI.GLOBALS.gsimaps && GSI.GLOBALS.gsimaps._mainMap) {
+        bindLegendToLayerList(GSI.GLOBALS.gsimaps._mainMap._mapLayerList);
+      }
+      scheduleLegendUpdate();
+    });
+  } else {
+    if (GSI.GLOBALS && GSI.GLOBALS.gsimaps && GSI.GLOBALS.gsimaps._mainMap) {
+      bindLegendToLayerList(GSI.GLOBALS.gsimaps._mainMap._mapLayerList);
+    }
+    scheduleLegendUpdate();
+  }
 })();

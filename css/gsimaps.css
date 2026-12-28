@@ -10961,3 +10961,173 @@ MapMenu
 .gsi_modal_dialog_display {
 	display: none;
 }
+
+/* 画面内・折り畳み可能な凡例パネル */
+.seismaps-legend-panel {
+	position: fixed;
+	right: 10px;
+	bottom: 58px;
+	z-index: 950;
+	width: 280px;
+	max-width: calc(100vw - 20px);
+	max-height: calc(100vh - 140px);
+	display: flex;
+	flex-direction: column;
+	background: rgba(255, 255, 255, 0.94);
+	border: 1px solid rgba(0, 0, 0, 0.25);
+	border-radius: 6px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+	color: #222;
+	font-size: 12px;
+	line-height: 1.4;
+	overflow: hidden;
+	box-sizing: border-box;
+}
+
+.seismaps-legend-panel[hidden] {
+	display: none !important;
+}
+
+.seismaps-legend-panel.is-collapsed {
+	width: auto;
+	max-height: none;
+}
+
+.seismaps-legend-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	width: 100%;
+	padding: 6px 10px;
+	border: 0;
+	background: rgba(245, 247, 250, 0.96);
+	color: #222;
+	font-size: 12px;
+	font-weight: bold;
+	text-align: left;
+	cursor: pointer;
+	box-sizing: border-box;
+	user-select: none;
+}
+
+.seismaps-legend-header:hover {
+	background: #eef2f6;
+}
+
+.seismaps-legend-header:focus-visible {
+	outline: 2px solid #1f78b4;
+	outline-offset: -2px;
+}
+
+.seismaps-legend-heading {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.seismaps-legend-count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: #444;
+	color: #fff;
+	font-size: 11px;
+	font-weight: normal;
+	line-height: 1;
+	box-sizing: border-box;
+}
+
+.seismaps-legend-caret {
+	width: 0;
+	height: 0;
+	border-left: 5px solid transparent;
+	border-right: 5px solid transparent;
+	border-top: 6px solid #444;
+	transition: transform 0.15s ease;
+}
+
+.seismaps-legend-panel.is-collapsed .seismaps-legend-caret {
+	transform: rotate(180deg);
+}
+
+.seismaps-legend-body {
+	padding: 8px 10px;
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	border-top: 1px solid rgba(0, 0, 0, 0.12);
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+}
+
+.seismaps-legend-body[hidden] {
+	display: none !important;
+}
+
+.seismaps-legend-item {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.seismaps-legend-item + .seismaps-legend-item {
+	padding-top: 8px;
+	border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.seismaps-legend-item-title {
+	font-size: 11px;
+	font-weight: bold;
+	color: #333;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.seismaps-legend-image-link {
+	display: block;
+	text-decoration: none;
+}
+
+.seismaps-legend-image {
+	display: block;
+	width: 100%;
+	height: auto;
+	max-height: 220px;
+	object-fit: contain;
+	background: #fff;
+	border: 1px solid rgba(0, 0, 0, 0.12);
+	border-radius: 3px;
+	box-sizing: border-box;
+}
+
+.seismaps-legend-text-link {
+	display: inline-block;
+	align-self: flex-start;
+	padding: 3px 8px;
+	border: 1px solid #bbb;
+	border-radius: 3px;
+	background: #fff;
+	color: #0b57d0;
+	font-size: 11px;
+	text-decoration: none;
+}
+
+.seismaps-legend-text-link:hover {
+	background: #f0f5ff;
+	text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+	.seismaps-legend-panel {
+		right: 8px;
+		bottom: 62px;
+		width: min(260px, calc(100vw - 16px));
+		max-height: 40vh;
+	}
+}

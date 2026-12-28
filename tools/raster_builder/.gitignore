@@ -1,0 +1,6 @@
+out/
+raw/
+__pycache__/
+*.pyc
+*.mbtiles
+*.pmtiles

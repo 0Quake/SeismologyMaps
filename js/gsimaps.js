@@ -19965,8 +19965,6 @@ GSI.MapLayerList = L.Evented.extend({
         this._mapManager._baseLayer.setOpacity(info._visibleInfo.opacity);
       }
       else {
-
-        OpacitySetBypass(info._visibleInfo.layer, info._visibleInfo.opacity)
         if (info._visibleInfo.layer.setOpacity) {
           info._visibleInfo.layer.setOpacity(info._visibleInfo.opacity);
         }
@@ -23147,265 +23145,10 @@ GSI.HouiLine = L.Evented.extend({
 /************************************************************************
  GSI.ElevationLoader
 ************************************************************************/
-var MAIN__MAP
-var rasterLayers = {
-  PAC_3d: {
-    url: "sources/blank4.geojson",
-    url2: 'sources/plate_3d/pac.mbtiles',
-    layer: null,
-    opacity: 1,
-    minNativeZoom: 0,
-    maxNativeZoom: 6,
-  }, PHS_3d: {
-    url: "sources/blank5.geojson",
-    url2: 'sources/plate_3d/phs.mbtiles',
-    layer: null,
-    opacity: 1,
-    minNativeZoom: 0,
-    maxNativeZoom: 6,
-  },
-}
-var loading_message;
 GSI.ElevationLoader = L.Evented.extend({
 
   initialize: function (map, options) {
     this._map = map;
-
-    /*Custom Scripts by Benidate*/
-    if (!MAIN__MAP) {
-      MAIN__MAP = map
-      function geojson_data_bridge(layer) {
-
-        function usgs_geojson_process(geojson) {
-          geojson.features = geojson.features
-            .sort(function (a, b) { return b.properties.mag - a.properties.mag })
-          geojson.features.forEach(function (feature) {
-            var prop = feature.properties
-            prop._markerType = "CircleMarker"
-            prop._stroke = true
-            prop._color = "#000"
-            prop._weight = 0.5
-            prop._fillOpacity = 0.8
-
-            depth = feature.geometry.coordinates[2]
-            var i = 0, e = Number(depth), n = 50;
-            e <= 10 ? (n = 50 - 25 * ((10 - e) / 10), i = 0) : e <= 20 ? i = 0 + 30 * ((e - 10) / 10) : e <= 30 ? i = 30 + 30 * ((e - 20) / 10) : e <= 50 ? i = 60 : e <= 100 ? (i = 60 + 60 * ((e - 50) / 50),
-              n = 50 + 25 * ((50 - e) / 100)) : e <= 200 ? (i = 120 + 90 * ((e - 100) / 100),
-                n = 25 - 30 * ((100 - e) / 100)) : e <= 700 ? (i = 210 + 30 * ((e - 200) / 500),
-                  n = 55 + 30 * ((200 - e) / 500)) : (i = 240, n = 25)
-            prop._fillColor = "hsl(" + i + ", 100%, " + n + "%)",
-              prop._radius = 2.5 * prop.mag
-
-            prop["name"] = prop.title
-
-            prop["発生時刻"] = new Date(prop.time).toLocaleString("ja", { "hour12": false, "year": "numeric", "month": "2-digit", "day": "2-digit", "hour": "2-digit", "minute": "2-digit" });
-            prop["最終更新"] = new Date(prop.updated).toLocaleString("ja", { "hour12": false, "year": "numeric", "month": "2-digit", "day": "2-digit", "hour": "2-digit", "minute": "2-digit" });
-            prop["マグニチュード"] = prop.mag ? (prop.magType + prop.mag) : "不明"
-            prop["深さ"] = depth
-            prop["震央"] = prop.place
-            if (prop.mmi) prop["最大MMI震度"] = prop.mmi
-            if (prop.cdi) prop["最大CDI震度"] = prop.cdi
-            if (prop.felt) prop["有感報告"] = prop.felt + "件"
-            if (prop.nst) prop["使用観測点数"] = prop.nst
-            if (prop.rms) prop["RMS残差"] = prop.rms
-            if (prop.alert) prop["Alert Lv"] = prop.alert
-            prop["状態"] = prop.status.replace("reviewed", "精査済み").replace("automatic", "自動決定")
-            prop["津波フラグ"] = prop.tsunami == 1 ? "True" : "False"
-            prop["詳細"] = `<a href='${prop.url}' target='_blank'>詳細</a>`
-            delete prop.tz
-            delete prop.title
-            delete prop.mag
-            delete prop.place
-            delete prop.magType
-            delete prop.time
-            delete prop.detail
-            delete prop.url
-            delete prop.type
-            delete prop.updated
-            delete prop.felt
-            delete prop.mmi
-            delete prop.nst
-            delete prop.rms
-            delete prop.tsunami
-            delete prop.alert
-            delete prop.cdi
-            delete prop.status
-          });
-          return geojson
-        }
-
-        if (layer.url == "sources/blank.geojson" && layer.addData) {
-          fetch("https://www.jma.go.jp/bosai/hypo/data/time.json").then(function (r) { return r.json() }).then(function (json) {
-            var d = new Date(json.time)
-            fetch(`https://www.jma.go.jp/bosai/hypo/data/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/hypo${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}.geojson?${Number(new Date())}`).then(function (r) { return r.json() }).then(function (geojson) {
-              fetch(`https://www.jma.go.jp/bosai/hypo/data/${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/hypo${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate() - 1).padStart(2, '0')}.geojson?${Number(new Date())}`).then(function (r) { return r.json() }).then(function (geojson2) {
-                geojson.features = geojson.features.concat(geojson2.features)
-
-                var yesterday = new Date()
-                yesterday.setDate(yesterday.getDate() - 1)
-
-                geojson.features = geojson.features
-                  .sort(function (a, b) { return b.properties.mag - a.properties.mag })
-                  .filter(function (e) { return new Date(yesterday) < new Date(e.properties.date) })
-                geojson.features.forEach(function (feature) {
-                  var prop = feature.properties
-                  prop._markerType = "CircleMarker"
-                  prop._stroke = true
-                  prop._color = "#000"
-                  prop._weight = 0.5
-                  prop._fillOpacity = 0.8
-
-                  a = prop.dep
-                  var i = 0, e = Number(a), n = 50;
-                  e <= 10 ? (n = 50 - 25 * ((10 - e) / 10), i = 0) : e <= 20 ? i = 0 + 30 * ((e - 10) / 10) : e <= 30 ? i = 30 + 30 * ((e - 20) / 10) : e <= 50 ? i = 60 : e <= 100 ? (i = 60 + 60 * ((e - 50) / 50),
-                    n = 50 + 25 * ((50 - e) / 100)) : e <= 200 ? (i = 120 + 90 * ((e - 100) / 100),
-                      n = 25 - 30 * ((100 - e) / 100)) : e <= 700 ? (i = 210 + 30 * ((e - 200) / 500),
-                        n = 55 + 30 * ((200 - e) / 500)) : (i = 240, n = 25)
-                  prop._fillColor = "hsl(" + i + ", 100%, " + n + "%)",
-                    prop._radius = 2.5 * prop.mag
-
-                  var magKind = {
-                    "J": "旧観測網における坪井変位M",
-                    "D": "坪井変位Mに準拠の変位M",
-                    "d": "坪井変位Mに準拠の変位M(2地点)",
-                    "V": "坪井変位Mに準拠の速度M",
-                    "v": "坪井変位Mに準拠の速度M(2-3地点)"
-                  }
-
-                  prop["発生時刻"] = new Date(prop.date).toLocaleString("ja", { "hour12": false, "year": "numeric", "month": "2-digit", "day": "2-digit", "hour": "2-digit", "minute": "2-digit" });
-                  prop["マグニチュード"] = prop.mag || "不明"
-                  prop["Mjma種別"] = magKind[prop.mj]
-                  prop["深さ"] = prop.dep
-                  prop["震央"] = prop.place
-                  delete prop.aflag
-                  delete prop.date
-                  delete prop.dep
-                  delete prop.flag
-                  delete prop.mag
-                  delete prop.mj
-                  delete prop.place
-                  delete prop.si
-                })
-                layer.addData(geojson)
-              })
-            })
-          })
-        } else if (layer.url == "sources/blank8.geojson" && layer.addData) {
-          fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_day.geojson").then(function (r) { return r.json() }).then(function (geojson) {
-            geojson = usgs_geojson_process(geojson);
-            layer.addData(geojson)
-          })
-        } else if (layer.url == "sources/blank9.geojson" && layer.addData) {
-          fetch("https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/all_week.geojson").then(function (r) { return r.json() }).then(function (geojson) {
-            geojson = usgs_geojson_process(geojson);
-            layer.addData(geojson)
-          })
-        } else if (layer.url == "sources/blank10.geojson" && layer.addData) {
-          fetch("https://www.jma.go.jp/bosai/quake/data/list.json").then(function (r) { return r.json() }).then(function (json) {
-            var geojson = {
-              "type": "FeatureCollection",
-              "features": []
-            }
-            json = json.sort(function (a, b) { return b.mag - a.mag })
-            json.forEach(function (feature) {
-              if (!feature.cod || !feature.mag) return;
-              var coords = feature.cod.replaceAll("+", "~+").replaceAll("-", "~-").replaceAll("/", "").split("~")
-              var depth = coords[3] / -1000
-
-              var feat = {
-                "type": "Feature",
-                "properties": {
-                  "EventID": feature.eid,
-                  "検知日時": new Date(feature.at).toLocaleString("ja", { "hour12": false, "year": "numeric", "month": "2-digit", "day": "2-digit", "hour": "2-digit", "minute": "2-digit" }),
-                  "発表日時": new Date(feature.rdt).toLocaleString("ja", { "hour12": false, "year": "numeric", "month": "2-digit", "day": "2-digit", "hour": "2-digit", "minute": "2-digit" }),
-                  "震央地名": feature.anm,
-                  "震央地名_英": feature.en_anm,
-                  "深さ": depth + "km",
-                  "マグニチュード": feature.mag,
-                  "最大震度": feature.maxi,
-                  "詳細": `<a href="https://www.jma.go.jp/bosai/quake/data/${feature.json}" target="_blank">${feature.ttl}／${feature.ift}</a>`
-
-                },
-                "geometry": {
-                  "coordinates": [
-                    Number(coords[2]),
-                    Number(coords[1])
-                  ],
-                  "type": "Point"
-                }
-              }
-              var prop = feat.properties
-
-              prop._markerType = "CircleMarker"
-              prop._stroke = true
-              prop._color = "#000"
-              prop._weight = 0.5
-              prop._fillOpacity = 0.8
-
-              var i = 0, e = Number(depth), n = 50;
-              e <= 10 ? (n = 50 - 25 * ((10 - e) / 10), i = 0) : e <= 20 ? i = 0 + 30 * ((e - 10) / 10) : e <= 30 ? i = 30 + 30 * ((e - 20) / 10) : e <= 50 ? i = 60 : e <= 100 ? (i = 60 + 60 * ((e - 50) / 50),
-                n = 50 + 25 * ((50 - e) / 100)) : e <= 200 ? (i = 120 + 90 * ((e - 100) / 100),
-                  n = 25 - 30 * ((100 - e) / 100)) : e <= 700 ? (i = 210 + 30 * ((e - 200) / 500),
-                    n = 55 + 30 * ((200 - e) / 500)) : (i = 240, n = 25)
-              prop._fillColor = "hsl(" + i + ", 100%, " + n + "%)",
-                prop._radius = 2.5 * feature.mag
-
-              geojson.features.push(feat)
-
-
-              /*
-              ctt	"20260323190238"
-              ser	"1"
-              acd	"853"
-
-*/
-
-            });
-            console.log(geojson, "aasasa")
-            layer.addData(geojson)
-          })
-        } else if (L.tileLayer.mbTiles) {
-          Object.keys(rasterLayers).forEach(function (key) {
-            var el = rasterLayers[key]
-            if (layer.url == el.url && !el.layer) {
-              if (!loading_message) {
-                loading_message = true;
-                GSI.Modal.LoadingMessage.show('ファイルを読み込んでいます...');
-              }
-              el.layer = L.tileLayer.mbTiles(el.url2, {
-                minZoom: 0,
-                minNativeZoom: el.minNativeZoom,
-                maxNativeZoom: el.maxNativeZoom,
-                opacity: el.opacity,
-              }).addTo(MAIN__MAP);
-              el.layer.on("load", function () {
-                if (loading_message) {
-                  loading_message = null;
-                  GSI.Modal.LoadingMessage.hide();
-                }
-                el.layer.options.maxZoom = 18//なぜか後から指定する必要がある
-              })
-            }
-          })
-        }
-      }
-
-      Object.keys(MAIN__MAP._layers).forEach(function (key) { geojson_data_bridge(MAIN__MAP._layers[key]) })
-      MAIN__MAP.on("layeradd", function (e) {
-        geojson_data_bridge(e.layer)
-      })
-      MAIN__MAP.on("layerremove", function (e) {
-        Object.keys(rasterLayers).forEach(function (key) {
-          var el = rasterLayers[key]
-
-          if (e.layer.url == el.url && el.layer) {
-            el.layer.remove()
-            el.layer = null
-          }
-        })
-      })
-    }
-    /*Custom Scripts by Benidate*/
 
 
     this._initUrlList();
@@ -50017,16 +49760,11 @@ GSI.ShowingMapListPanel = GSI.MapPanelContainer.extend({
       if (opacity > 1) opacity = 1;
       opacity = 1 - opacity;
 
-      /*Custom Scripts by Benidate*/
-      /*Custom Scripts by Benidate*/
-
       if (item.parent && item.parent.title_sys && item.parent.title_sys == CONFIG.layerBaseFolderSYS) {
-        OpacitySetBypass(this._mapManager._baseLayer, opacity);
         this._mapManager._baseLayer.setOpacity(opacity);
         item._visibleInfo.opacity = opacity;
       }
       else {
-        OpacitySetBypass(item._visibleInfo.layer, opacity);
         item._visibleInfo.layer.setOpacity(opacity);
         item._visibleInfo.opacity = opacity;
       }
@@ -53967,19 +53705,3 @@ function getFileeData(url, key) {
     });
   }
 };
-
-/*Custom Scripts by Benidate*/
-function OpacitySetBypass(layer, opacity) {
-  try {
-    if (!layer.url) return
-    Object.keys(rasterLayers).forEach(function (key) {
-      var el = rasterLayers[key]
-
-      if (layer.url == el.url) {
-        el.opacity = opacity
-        if (el.layer) el.layer.setOpacity(opacity)
-      }
-    })
-  } catch (err) { }
-}
-/*Custom Scripts by Benidate*/

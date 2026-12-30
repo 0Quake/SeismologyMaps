@@ -11140,3 +11140,28 @@ MapMenu
 	z-index: 1000 !important;
 	max-width: calc(100vw - 20px);
 }
+
+/* レイヤー並べ替え（ドラッグ＆ドロップ）の視覚フィードバック */
+.viewlistdialog_ul .item_frame:not(.item_frame_fixed) {
+	cursor: default;
+	touch-action: none;
+}
+
+.viewlistdialog_ul .item_frame:not(.item_frame_fixed):active {
+	cursor: default;
+}
+
+.viewlistdialog_ul .seismaps-sort-placeholder {
+	height: 36px;
+	margin: 2px 0;
+	border: 2px dashed #1f78b4;
+	border-radius: 4px;
+	background: rgba(31, 120, 180, 0.12);
+	box-sizing: border-box;
+	list-style: none;
+}
+
+.viewlistdialog_ul .ui-sortable-helper {
+	opacity: 0.92;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28);
+}

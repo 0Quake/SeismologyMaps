@@ -1,0 +1,1215 @@
+@charset "utf-8";
+
+/*
+ * 地理院地図 × デジタル庁デザインシステム（DADS v2）× Apple HIG ローカルデザインシステム
+ * - 地理院の意匠・操作性を維持しつつ、地図アプリに適した引き締まった余白へ最適化
+ * - Apple HIG のフロストガラス質感・ヘアライン・同心角丸・多層シャドウを採用
+ * - 選択状態は左太線を廃止し、均一な角丸ピル表現へ統一
+ * - フォーカスリングは DADS 公式の二重構造（黒アウトライン + 黄色リング）を厳格に維持
+ */
+
+:root {
+  /* Neutral / Solid Gray */
+  --dads-white: #ffffff;
+  --dads-solid-gray-50: #f2f2f2;
+  --dads-solid-gray-100: #e6e6e6;
+  --dads-solid-gray-200: #cccccc;
+  --dads-solid-gray-300: #b3b3b3;
+  --dads-solid-gray-420: #949494; /* 非テキスト境界 3:1 */
+  --dads-solid-gray-536: #767676; /* テキスト 4.5:1 */
+  --dads-solid-gray-600: #666666;
+  --dads-solid-gray-700: #4d4d4d;
+  --dads-solid-gray-800: #333333; /* 地理院クローム */
+  --dads-solid-gray-900: #1a1a1c; /* 本文 */
+  --dads-black: #000000;
+
+  /* Key Blue */
+  --dads-blue-50: #e8f1fe;
+  --dads-blue-100: #d9e6ff;
+  --dads-blue-200: #c5d7fb;
+  --dads-blue-600: #4979f5;
+  --dads-blue-800: #0031d8;
+  --dads-blue-900: #0017c1;
+  --dads-blue-1000: #00118f;
+
+  /* Semantic / Focus */
+  --dads-yellow-300: #ffd43d; /* フォーカスリング黄色 */
+  --dads-red-50: #fde8e8;
+  --dads-red-800: #ec0000;
+  --dads-red-900: #ce0000;
+  --dads-green-800: #197a4b;
+
+  /* Hairlines & Hover */
+  --hig-hairline: rgba(0, 0, 0, 0.1);
+  --hig-hairline-subtle: rgba(0, 0, 0, 0.07);
+  --hig-hairline-dark: rgba(255, 255, 255, 0.14);
+  --hig-hover-subtle: rgba(0, 0, 0, 0.045);
+
+  /* Typography */
+  --dads-font-sans: "Noto Sans JP", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Hiragino Sans", "Yu Gothic UI", sans-serif;
+  --dads-font-mono: "Noto Sans Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Meaningful Radius Scale */
+  --dads-radius-sm: 6px;
+  --dads-radius-md: 6px;
+  --dads-radius-lg: 8px;
+  --dads-radius-xl: 10px;
+  --dads-radius-full: 9999px;
+
+  /* Soft Multi-layer Ambient Shadows (Apple HIG style) */
+  --dads-elevation-1: 0 1px 2px rgba(0, 0, 0, 0.08), 0 2px 8px rgba(0, 0, 0, 0.08);
+  --dads-elevation-2: 0 2px 6px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.12);
+  --dads-elevation-3: 0 4px 12px rgba(0, 0, 0, 0.1), 0 16px 40px rgba(0, 0, 0, 0.18);
+
+  /* Overlay */
+  --dads-overlay: rgba(0, 0, 0, 0.36);
+}
+
+/* ------------------------------------------------------------------
+ * タイポグラフィ基盤
+ * ------------------------------------------------------------------ */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: var(--dads-font-sans);
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--dads-solid-gray-900);
+}
+
+button {
+  font: inherit;
+}
+
+code,
+pre {
+  font-family: var(--dads-font-mono);
+}
+
+/* 等幅数値（座標・ズームレベル・透過率・件数・スケール） */
+#statusCoords,
+#statusZoom {
+  font-family: var(--dads-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.viewlistdialog_opacity_window .value,
+.seismaps-legend-count,
+.leaflet-control-scale-line,
+.maplibregl-ctrl-scale {
+  font-variant-numeric: tabular-nums;
+}
+
+/* 繊細なスクロールバー */
+#layerTreeContainer,
+.gsi-showingmaplist-scrollframe,
+.seismaps-legend-body,
+.ml-search-results {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.22) transparent;
+}
+
+/* ------------------------------------------------------------------
+ * DADS 公式二重フォーカスリング（:focus-visible）— 高視認性を厳格に維持
+ * ------------------------------------------------------------------ */
+:is(
+  a,
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  [role="button"],
+  [tabindex="0"]
+):focus-visible {
+  outline: 4px solid var(--dads-black);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--dads-yellow-300);
+  border-radius: var(--dads-radius-sm);
+}
+
+/* overflow: hidden や端揃えで外側リングが欠ける要素は内側収まりで表示 */
+:is(
+  #header .gsi-header-tool-icon,
+  #header .logoarea a,
+  #header .magnifyingglass,
+  .gsi-mapmenu-container .close-btn,
+  .gsi-showingmaplist-headerframe .reset-button,
+  .layertreedialog_ul li a,
+  .layertreedialog_ul li .description_btn,
+  .viewlistdialog_ul li a.item,
+  .viewlistdialog_ul li .opacity_btn,
+  .viewlistdialog_ul li .description_btn,
+  .viewlistdialog_ul li .closebtn,
+  .viewlistdialog_ul li .updown_frame a,
+  .gsi-basemappanel-container ul li a,
+  .seismaps-legend-header,
+  .ml-search-result-item,
+  .ml-dialog-close
+):focus-visible {
+  outline: 3px solid var(--dads-black);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--dads-yellow-300);
+  position: relative;
+  z-index: 12;
+}
+
+/* 絶対配置ボタンは position を relative で上書きしない */
+:is(
+  .gsi-mapmenu-container .close-btn,
+  .gsi-showingmaplist-headerframe .reset-button,
+  .layertreedialog_ul li .description_btn,
+  .viewlistdialog_ul li .opacity_btn,
+  .viewlistdialog_ul li .description_btn,
+  .viewlistdialog_ul li .closebtn,
+  .ml-dialog-close,
+  #header .magnifyingglass
+):focus-visible {
+  position: absolute;
+}
+
+/* ------------------------------------------------------------------
+ * ヘッダー（地理院 40px 互換・ソリッドダーク背景）
+ * ------------------------------------------------------------------ */
+#header {
+  height: 40px;
+  background-color: var(--dads-solid-gray-800);
+  border-bottom: 1px solid var(--hig-hairline-dark);
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+#header .logoarea {
+  line-height: 1;
+}
+
+#header .logoarea a {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.15;
+  padding: 2px 6px;
+  border-radius: var(--dads-radius-sm);
+  transition: background-color 0.14s ease;
+}
+
+#header .logoarea a:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+#title_logo_upper {
+  font-family: var(--dads-font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.03em;
+  margin-top: 0;
+  color: var(--dads-white);
+}
+
+#title_logo_lower {
+  font-family: var(--dads-font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: 0.05em;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* 検索アイコン（left は gsimaps.css / maplibre.css に任せてフロー位置を保持） */
+#header .magnifyingglass {
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  margin: 0;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+#header .magnifyingglass:hover {
+  background-color: rgba(0, 23, 193, 0.08);
+}
+
+#header .magnifyingglass #magnifyimage {
+  display: block;
+  background-color: transparent;
+}
+
+#header #query {
+  color: var(--dads-solid-gray-900);
+  background-color: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--dads-radius-md);
+  font-family: var(--dads-font-sans);
+  font-size: 13px;
+  line-height: 1.35;
+  height: 30px;
+  padding: 0 10px 0 32px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+#header #query::placeholder {
+  color: var(--dads-solid-gray-536);
+}
+
+#header #query:hover {
+  background-color: var(--dads-white);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* フォーム入力欄は自然なブルーのフォーカスリングにする */
+:is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus,
+:is(input:not([type="button"]):not([type="submit"]):not([type="reset"]):not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea):focus-visible {
+  outline: 2px solid var(--dads-blue-600);
+  outline-offset: 0;
+  border-color: var(--dads-blue-800);
+  box-shadow: 0 0 0 3px rgba(73, 121, 245, 0.22);
+}
+
+#header #query:focus,
+#header #query:focus-visible {
+  background-color: var(--dads-white);
+  border-color: var(--dads-blue-600);
+  outline: 2px solid var(--dads-blue-600);
+  outline-offset: 0;
+  box-shadow: 0 0 0 3px rgba(73, 121, 245, 0.35);
+}
+
+/* ヘッダー右ツールボタン（引き締まった余白と均一間隔） */
+#header .gsi-header-tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  background-color: transparent;
+  background-position: 6px 50%;
+  background-size: 18px 18px;
+  background-repeat: no-repeat;
+  padding: 0;
+  font: inherit;
+  color: var(--dads-white);
+  cursor: pointer;
+  border-radius: var(--dads-radius-sm);
+  box-shadow: none;
+  text-decoration: none;
+  transition: background-color 0.14s ease, transform 0.08s ease;
+}
+
+#header .gsi-header-tool-icon.withtitle {
+  width: auto;
+  min-width: 60px;
+  padding: 0 8px 0 28px;
+  background-position: 6px 50%;
+  background-size: 18px 18px;
+}
+
+#header .gsi-header-tool-icon.withtitle .title {
+  position: static;
+  width: auto;
+  height: auto;
+  color: var(--dads-white);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 30px;
+  white-space: nowrap;
+}
+
+#header .gsi-header-tool-icon:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+}
+
+#header .gsi-header-tool-icon:active {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: scale(0.98);
+}
+
+/* ------------------------------------------------------------------
+ * 汎用ボタン（フラットな Outlined スタイル）
+ * ------------------------------------------------------------------ */
+.normalbutton,
+.normalbutton-alt {
+  background: var(--dads-white);
+  color: var(--dads-blue-900);
+  border: 1px solid var(--dads-blue-900);
+  border-radius: var(--dads-radius-sm);
+  text-shadow: none;
+  box-shadow: none;
+  font-family: var(--dads-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+  padding: 4px 10px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.normalbutton:hover,
+.normalbutton-alt:hover {
+  background: var(--dads-blue-50);
+  color: var(--dads-blue-1000);
+  border-color: var(--dads-blue-1000);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.normalbutton:active,
+.normalbutton.active,
+.normalbutton-alt:active {
+  background: var(--dads-blue-100);
+  color: var(--dads-blue-1000);
+  border-color: var(--dads-blue-1000);
+  box-shadow: none;
+}
+
+.normalbutton.disabled,
+.normalbutton:disabled,
+.normalbutton-alt:disabled {
+  background: var(--dads-solid-gray-50);
+  color: var(--dads-solid-gray-536);
+  border-color: var(--dads-solid-gray-300);
+  box-shadow: none;
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+/* ------------------------------------------------------------------
+ * 左上「地図」ボタン & 左ドック型サイドパネル
+ * ------------------------------------------------------------------ */
+.gsi-mapmenu-btn {
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: var(--dads-radius-lg);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background-color: var(--dads-solid-gray-800);
+  box-shadow: var(--dads-elevation-2);
+  color: var(--dads-white);
+  font: inherit;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.14s ease;
+}
+
+.gsi-mapmenu-btn img {
+  display: block;
+  width: 42px;
+  height: 42px;
+  border-radius: 0;
+}
+
+.gsi-mapmenu-btn:hover {
+  background-color: var(--dads-solid-gray-900);
+}
+
+.gsi-mapmenu-btn:active {
+  background-color: #111113;
+  transform: scale(0.98);
+}
+
+.gsi-mapmenu-btn div {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  padding: 2px 0;
+  border-radius: 0;
+  background-color: rgba(26, 26, 28, 0.84);
+}
+
+.gsi-mapmenu-container {
+  background-color: var(--dads-solid-gray-800);
+  box-shadow: var(--dads-elevation-2);
+}
+
+.gsi-mapmenu-container .close-btn {
+  border: 0;
+  padding: 0;
+  top: 6px;
+  right: 0;
+  width: 26px;
+  height: 38px;
+  margin-right: -26px;
+  background-color: var(--dads-solid-gray-800);
+  border: 1px solid var(--hig-hairline-dark);
+  border-left: 0;
+  border-radius: 0 var(--dads-radius-md) var(--dads-radius-md) 0;
+  box-shadow: var(--dads-elevation-1);
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.gsi-mapmenu-container .close-btn:hover {
+  background-color: var(--dads-solid-gray-700);
+}
+
+.gsi-mapmenu-container .close-btn:active {
+  background-color: var(--dads-solid-gray-600);
+}
+
+/* ベースマップ選択タイル（無駄な余白・端寄せ角丸を廃止） */
+.gsi-basemappanel-container {
+  background: var(--dads-white);
+  border-radius: 0;
+  padding: 4px;
+  box-sizing: border-box;
+}
+
+.gsi-basemappanel-container ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+}
+
+.gsi-basemappanel-container ul li {
+  display: block;
+  margin: 0;
+}
+
+.gsi-basemappanel-container ul li a {
+  width: 100%;
+  height: 54px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  border: 1.5px solid var(--hig-hairline);
+  background-color: var(--dads-solid-gray-50);
+  text-decoration: none;
+  transition: border-color 0.14s ease;
+}
+
+.gsi-basemappanel-container ul li a img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.gsi-basemappanel-container ul li a:hover {
+  border-color: rgba(0, 0, 0, 0.32);
+}
+
+.gsi-basemappanel-container ul li a div.title {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 2px 4px;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.25;
+  background-color: rgba(26, 26, 28, 0.78);
+  color: var(--dads-white);
+  border-radius: 0;
+}
+
+.gsi-basemappanel-container ul li a.active {
+  border: 2px solid var(--dads-blue-900);
+  background-color: var(--dads-blue-50);
+}
+
+.gsi-basemappanel-container ul li a.active div.title {
+  background-color: var(--dads-blue-900);
+  color: var(--dads-white);
+}
+
+.gsi-maplist-contentframe {
+  border-radius: 0;
+}
+
+/* サイドパネル見出し（30px に引き締め） */
+.gsi-maplist-headerframe,
+.gsi-showingmaplist-headerframe {
+  height: 30px;
+  line-height: 30px;
+  padding: 0 8px;
+  background: var(--dads-solid-gray-800);
+  border-bottom: 1px solid var(--hig-hairline-dark);
+}
+
+.gsi-maplist-headerframe .title,
+.gsi-showingmaplist-headerframe .title {
+  color: var(--dads-white);
+  font-size: 12.5px;
+  font-weight: 500;
+  line-height: 30px;
+  padding-left: 0;
+  letter-spacing: 0.01em;
+}
+
+.gsi-showingmaplist-headerframe .reset-button {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--dads-white);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 5px;
+  text-shadow: none;
+  box-shadow: none;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 20px;
+  height: 22px;
+  right: 6px;
+  top: 50%;
+  margin-top: -11px;
+  padding: 0 8px;
+  cursor: pointer;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+
+.gsi-showingmaplist-headerframe .reset-button:hover {
+  background: rgba(255, 255, 255, 0.24);
+  color: var(--dads-white);
+  border-color: rgba(255, 255, 255, 0.38);
+  text-decoration: none;
+}
+
+.gsi-showingmaplist-headerframe .reset-button:active {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* レイヤー検索入力 */
+.gsi-maplist-searchframe {
+  background: #f6f6f8;
+  padding: 6px;
+  border-bottom: 1px solid var(--hig-hairline-subtle);
+}
+
+.gsi-maplist-searchframe input {
+  border: 1px solid rgba(0, 0, 0, 0.16);
+  border-radius: var(--dads-radius-sm);
+  background-color: var(--dads-white);
+  background-position: 7px 50%;
+  color: var(--dads-solid-gray-900);
+  font-family: var(--dads-font-sans);
+  font-size: 12.5px;
+  line-height: 1.35;
+  height: 30px;
+  padding: 0 8px 0 28px;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+
+.gsi-maplist-searchframe input::placeholder {
+  color: var(--dads-solid-gray-536);
+}
+
+.gsi-maplist-searchframe input:hover {
+  border-color: rgba(0, 0, 0, 0.36);
+}
+
+/* ------------------------------------------------------------------
+ * 情報ツリー (.layertreedialog_ul) — Apple サイドバー風の控えめなティント
+ * 枠線なし + 上下左右のわずかなマージンで密着を解消
+ * ------------------------------------------------------------------ */
+.layertreedialog_ul .layertreedialog_ul {
+  margin-left: 10px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.layertreedialog_ul li {
+  margin: 0;
+  border-bottom: 0;
+}
+
+.layertreedialog_ul li a.folder,
+.layertreedialog_ul li a.item {
+  color: var(--dads-solid-gray-900);
+  font-size: 12.5px;
+  line-height: 1.4;
+  margin: 2px 4px;
+  padding: 6px 8px;
+  border-radius: var(--dads-radius-sm);
+  transition: background-color 0.12s ease;
+}
+
+.layertreedialog_ul li a.folder {
+  font-weight: 500;
+  background-position: 7px 50%;
+}
+
+.layertreedialog_ul li a.folder .title {
+  padding-left: 20px;
+  font-size: 12.5px;
+  line-height: 1.4;
+}
+
+.layertreedialog_ul li a.folder:hover {
+  background-color: var(--hig-hover-subtle);
+  color: var(--dads-solid-gray-900);
+}
+
+.layertreedialog_ul li.ml-tree-group.is-open > a.folder {
+  background-color: transparent;
+  color: var(--dads-solid-gray-900);
+}
+
+.layertreedialog_ul li.ml-tree-group.is-open > a.folder:hover {
+  background-color: var(--hig-hover-subtle);
+}
+
+.layertreedialog_ul li a.item .title {
+  padding-left: 14px;
+  padding-right: 26px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.layertreedialog_ul li a.item .title.withinfo {
+  padding-right: 26px;
+}
+
+.layertreedialog_ul li a.item:hover {
+  background-color: var(--hig-hover-subtle);
+  color: var(--dads-solid-gray-900);
+}
+
+.layertreedialog_ul li a.item.view {
+  background-color: rgba(0, 23, 193, 0.09);
+  color: var(--dads-blue-900);
+  font-weight: 500;
+  box-shadow: none;
+}
+
+.layertreedialog_ul li a.item.view:hover {
+  background-color: rgba(0, 23, 193, 0.14);
+}
+
+.layertreedialog_ul li a.item.is-unsupported {
+  color: var(--dads-solid-gray-536);
+}
+
+.layertreedialog_ul li a.item.is-unsupported:hover {
+  color: var(--dads-solid-gray-700);
+}
+
+.layertreedialog_ul li .description_btn {
+  right: 10px;
+  top: 50%;
+  margin-top: -11px;
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  font-family: var(--dads-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  color: #555555;
+  background: transparent;
+  border-radius: var(--dads-radius-full);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.layertreedialog_ul li .description_btn:hover {
+  background: rgba(0, 23, 193, 0.1);
+  border-color: rgba(0, 23, 193, 0.35);
+  color: var(--dads-blue-900);
+}
+
+/* ------------------------------------------------------------------
+ * 選択中の地図リスト (.viewlistdialog_ul) — 枠・塗りを完全撤廃
+ * 表示/非表示は目玉アイコンと文字濃度で示し、控えめな行ホバーのみ適用
+ * ------------------------------------------------------------------ */
+.viewlistdialog_ul li {
+  min-height: 40px;
+  background: var(--dads-white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.12s ease;
+}
+
+.viewlistdialog_ul li:last-child {
+  border-bottom: 0;
+}
+
+.viewlistdialog_ul li.nodata {
+  min-height: 0;
+  color: var(--dads-solid-gray-536);
+  font-size: 12.5px;
+  line-height: 1.5;
+  padding: 14px 10px;
+  text-align: center;
+}
+
+.viewlistdialog_ul li a.item {
+  min-height: 40px;
+  padding: 7px 0;
+  border-radius: 0;
+  background-color: transparent;
+  box-shadow: none;
+  box-sizing: border-box;
+  color: var(--dads-solid-gray-536);
+  font-size: 12.5px;
+  line-height: 1.4;
+  transition: background-color 0.12s ease;
+}
+
+.viewlistdialog_ul li a.item.view {
+  background-color: transparent;
+  box-shadow: none;
+  color: var(--dads-solid-gray-900);
+}
+
+.viewlistdialog_ul li a.item:hover,
+.viewlistdialog_ul li a.item.view:hover {
+  background-color: rgba(0, 0, 0, 0.04);
+}
+
+.viewlistdialog_ul li a.item .viewmark {
+  left: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.viewlistdialog_ul li a.item .viewmark.disable {
+  opacity: 0.45;
+}
+
+.viewlistdialog_ul li:has(a.item:not(.view)) .opacity_btn {
+  opacity: 0.55;
+}
+
+.viewlistdialog_ul li a.item .title {
+  padding-left: 26px;
+  padding-right: 112px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+/* 右側アクション群（Apple HIG 調の控えめなインライン操作） */
+.viewlistdialog_ul li .opacity_btn {
+  right: 68px;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 22px;
+  line-height: 22px;
+  padding: 0 7px;
+  font-family: var(--dads-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  background: rgba(0, 0, 0, 0.055);
+  color: #333333;
+  border: 0;
+  border-radius: 5px;
+  box-shadow: none;
+  box-sizing: border-box;
+  text-decoration: none;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+.viewlistdialog_ul li .opacity_btn:hover {
+  background: rgba(0, 23, 193, 0.1);
+  color: var(--dads-blue-900);
+  opacity: 1;
+}
+
+.viewlistdialog_ul li .description_btn {
+  right: 44px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  line-height: 20px;
+  font-family: var(--dads-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  background: transparent;
+  color: #555555;
+  border-radius: var(--dads-radius-full);
+  box-sizing: border-box;
+  cursor: pointer;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.viewlistdialog_ul li .description_btn:hover {
+  background: rgba(0, 23, 193, 0.1);
+  border-color: rgba(0, 23, 193, 0.35);
+  color: var(--dads-blue-900);
+}
+
+.viewlistdialog_ul li .closebtn {
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  background-size: 13px 13px;
+  opacity: 0.52;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.viewlistdialog_ul li .closebtn:hover {
+  opacity: 1;
+  background-color: rgba(206, 0, 0, 0.1);
+  box-shadow: none;
+}
+
+.viewlistdialog_ul li .updown_frame {
+  right: 3px;
+  top: 50%;
+  transform: translateY(-50%);
+  margin-top: 0;
+  width: 18px;
+  height: 30px;
+}
+
+.viewlistdialog_ul li .updown_frame a {
+  width: 18px;
+  height: 15px;
+  opacity: 0.55;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.viewlistdialog_ul li .updown_frame a:hover:not(.disabled) {
+  opacity: 1;
+  background-color: rgba(0, 0, 0, 0.07);
+}
+
+.viewlistdialog_ul .seismaps-sort-placeholder {
+  border-color: var(--dads-blue-900);
+  background: var(--dads-blue-50);
+  border-radius: var(--dads-radius-sm);
+}
+
+/* 透過率ポップアップ（ソリッド白背景） */
+.viewlistdialog_opacity_window {
+  background: var(--dads-white);
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-lg);
+  box-shadow: var(--dads-elevation-2);
+  color: var(--dads-solid-gray-900);
+  padding: 8px 12px;
+  opacity: 1;
+}
+
+.viewlistdialog_opacity_window .value {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dads-solid-gray-900);
+}
+
+.viewlistdialog_opacity_window .slider input[type="range"] {
+  accent-color: var(--dads-blue-900);
+}
+
+/* ------------------------------------------------------------------
+ * ダイアログ (.gsi_dialog) — Apple シート調の角丸・柔らかい影
+ * ------------------------------------------------------------------ */
+.gsi_dialog {
+  background: var(--dads-white);
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  border-radius: var(--dads-radius-xl);
+  box-shadow: var(--dads-elevation-3);
+  padding: 0;
+  overflow: hidden;
+}
+
+.gsi_dialog_header {
+  background: var(--dads-solid-gray-800);
+  color: var(--dads-white);
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gsi_dialog_header .title {
+  color: var(--dads-white);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+.gsi_dialog_content {
+  color: var(--dads-solid-gray-900);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.gsi_dialog_content a {
+  color: var(--dads-blue-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.gsi_dialog_content a:hover {
+  color: var(--dads-blue-1000);
+}
+
+.gsi_dialog_content input[type="checkbox"],
+.gsi_dialog_content input[type="radio"] {
+  width: 16px;
+  height: 16px;
+  vertical-align: middle;
+  accent-color: var(--dads-blue-900);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+ * 右下・折り畳み凡例パネル (.seismaps-legend-panel)
+ * ------------------------------------------------------------------ */
+.seismaps-legend-panel {
+  background: var(--dads-white);
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-lg);
+  box-shadow: var(--dads-elevation-2);
+  color: var(--dads-solid-gray-900);
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.seismaps-legend-header {
+  background: #f6f6f8;
+  color: var(--dads-solid-gray-900);
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 8px 12px;
+  transition: background-color 0.14s ease;
+}
+
+.seismaps-legend-header:hover {
+  background: rgba(0, 0, 0, 0.045);
+}
+
+.seismaps-legend-header:focus-visible {
+  outline: 3px solid var(--dads-black);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--dads-yellow-300);
+}
+
+.seismaps-legend-count {
+  background: var(--dads-solid-gray-800);
+  color: var(--dads-white);
+  font-weight: 500;
+}
+
+.seismaps-legend-caret {
+  border-top-color: var(--dads-solid-gray-800);
+  transition: transform 0.15s ease, border-top-color 0.14s ease;
+}
+
+.seismaps-legend-body {
+  padding: 10px 12px;
+  gap: 10px;
+  border-top: 1px solid var(--hig-hairline-subtle);
+}
+
+.seismaps-legend-item + .seismaps-legend-item {
+  padding-top: 8px;
+  border-top-color: var(--hig-hairline-subtle);
+}
+
+.seismaps-legend-item-title {
+  color: var(--dads-solid-gray-900);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.seismaps-legend-image {
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-sm);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.seismaps-legend-image-link:hover .seismaps-legend-image {
+  border-color: var(--dads-blue-900);
+  box-shadow: 0 0 0 1px var(--dads-blue-900);
+}
+
+.seismaps-legend-text-link {
+  padding: 4px 10px;
+  border: 1px solid var(--dads-blue-900);
+  border-radius: var(--dads-radius-sm);
+  background: var(--dads-white);
+  color: var(--dads-blue-900);
+  font-size: 12px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.seismaps-legend-text-link:hover {
+  background: var(--dads-blue-50);
+  color: var(--dads-blue-1000);
+  border-color: var(--dads-blue-1000);
+}
+
+/* ------------------------------------------------------------------
+ * 下部ステータスバー (.gsi-footer-container)
+ * ------------------------------------------------------------------ */
+.gsi-footer-container {
+  background: rgba(26, 26, 28, 0.92);
+  color: var(--dads-white);
+  border-top: 1px solid var(--hig-hairline-dark);
+  padding: 4px 12px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gsi-footer-container .item-frame {
+  color: var(--dads-white);
+  font-size: 10.5px;
+  line-height: 1.35;
+}
+
+.gsi-footer-container .item-frame .heading {
+  color: var(--dads-solid-gray-200);
+}
+
+.gsi-footer-container .item-frame .heading.zoom,
+#statusZoom {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--dads-white);
+  padding: 1px 6px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.gsi-footer-container a {
+  color: var(--dads-blue-100);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  transition: color 0.12s ease;
+}
+
+.gsi-footer-container a:hover {
+  color: var(--dads-white);
+}
+
+/* ------------------------------------------------------------------
+ * 地図ズームコントロール（MapLibre / Leaflet 共通）
+ * ------------------------------------------------------------------ */
+.maplibregl-ctrl-group,
+.leaflet-bar {
+  background: var(--dads-white) !important;
+  border-radius: var(--dads-radius-lg) !important;
+  border: 1px solid var(--hig-hairline) !important;
+  box-shadow: var(--dads-elevation-1) !important;
+  overflow: hidden;
+}
+
+.maplibregl-ctrl-group button,
+.leaflet-bar a {
+  width: 30px !important;
+  height: 30px !important;
+  line-height: 30px !important;
+  background-color: transparent !important;
+  transition: background-color 0.12s ease;
+}
+
+.maplibregl-ctrl-group button:hover,
+.leaflet-bar a:hover {
+  background-color: var(--dads-blue-50) !important;
+}
+
+/* ------------------------------------------------------------------
+ * ズームレベル案内パネル (#zoomGuidePanel)
+ * ------------------------------------------------------------------ */
+#zoomGuidePanel.leaflet-control-flatpanel {
+  background: var(--dads-white);
+  border-radius: var(--dads-radius-lg);
+  box-shadow: var(--dads-elevation-2);
+  overflow: hidden;
+  border: 1px solid var(--hig-hairline);
+}
+
+#zoomGuidePanel .leaflet-control-crpanel {
+  background: transparent;
+  color: var(--dads-solid-gray-900);
+  font-size: 12px;
+  line-height: 1.45;
+  padding: 5px 10px;
+  border-radius: 0 !important;
+  box-shadow: none;
+}
+
+#zoomGuidePanel .leaflet-control-crpanel + .leaflet-control-crpanel {
+  border-top: 1px solid var(--hig-hairline-subtle);
+}
+
+#zoomGuidePanel input[type="checkbox"] {
+  width: 15px;
+  height: 15px;
+  vertical-align: middle;
+  accent-color: var(--dads-blue-900);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------
+ * 地図ポップアップ（MapLibre / Leaflet 共通）
+ * ------------------------------------------------------------------ */
+.maplibregl-popup-content,
+.leaflet-popup-content {
+  font-family: var(--dads-font-sans);
+  color: var(--dads-solid-gray-900);
+  font-size: 12.5px;
+  line-height: 1.45;
+  border-radius: var(--dads-radius-lg);
+}
+
+.maplibregl-popup-content {
+  box-shadow: var(--dads-elevation-2);
+  border: 1px solid var(--hig-hairline);
+}
+
+.maplibregl-popup-content a,
+.leaflet-popup-content a {
+  color: var(--dads-blue-900);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.maplibregl-popup-content a:hover,
+.leaflet-popup-content a:hover {
+  color: var(--dads-blue-1000);
+}
+
+/* ------------------------------------------------------------------
+ * Upstream 右サイド「ツール」パネル & その他サブパネル
+ * ------------------------------------------------------------------ */
+.gsi-menu-rightpanel,
+.gsi-menu-popuppanel {
+  background-color: var(--dads-solid-gray-800);
+  border-left: 1px solid var(--hig-hairline-dark);
+  box-shadow: var(--dads-elevation-2);
+  color: var(--dads-white);
+  -webkit-font-smoothing: antialiased;
+}
+
+.gsi-menu-popuppanel {
+  border: 1px solid var(--hig-hairline-dark);
+  border-radius: var(--dads-radius-lg);
+}
+
+.gsi-menu-rightpanel ul li a:focus-visible,
+.gsi-menu-rightpanel ul li button:focus-visible,
+.gsi-menu-popuppanel button:focus-visible,
+.gsi-menu-popuppanel a:focus-visible {
+  outline: 3px solid var(--dads-black);
+  outline-offset: -3px;
+  box-shadow: inset 0 0 0 5px var(--dads-yellow-300);
+}
+
+/* ------------------------------------------------------------------
+ * モーション低減への配慮
+ * ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

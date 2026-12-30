@@ -48836,17 +48836,16 @@ GSI.ShowingMapListPanel = GSI.MapPanelContainer.extend({
       this._tileListContainer = $('<ul>').addClass('viewlistdialog_ul');
       if (this._mini) this._tileListContainer.addClass("mini");
       this._listFrame.append(this._tileListContainer);
-      if (!CONFIG.MOBILE) {
-        this._tileListContainer.sortable({
+      this._tileListContainer.sortable({
           cursor: 'move',
           update: L.bind(this._onSortChange, this),
           handle: ".item_frame",
-          cancel: ".item_frame_fixed",
-          scroll: false,
+          cancel: ".item_frame_fixed, a, button, input, select, textarea, .ui-slider, .updown_frame",
+          scroll: true,
           helper: 'clone',
-          delay: 500
+          placeholder: 'seismaps-sort-placeholder',
+          distance: 5
         });
-      }
       this._tileListContainer.disableSelection();
     }
 
@@ -48867,7 +48866,7 @@ GSI.ShowingMapListPanel = GSI.MapPanelContainer.extend({
       if (item.parent && item.parent.title_sys && item.parent.title_sys == CONFIG.layerBaseFolderSYS) {
         if (i != liList.length - 1) {
           f = false;
-          if (!CONFIG.MOBILE) this._tileListContainer.sortable("cancel");
+          this._tileListContainer.sortable("cancel");
           break;
         }
       }
@@ -49197,7 +49196,7 @@ GSI.ShowingMapListPanel = GSI.MapPanelContainer.extend({
       ul = this._tileListContainer;
       this._initializeListOne(tileList, liList, ul, liRefresh, true);
       try {
-        if (!CONFIG.MOBILE) this._tileListContainer.sortable("refresh");
+        this._tileListContainer.sortable("refresh");
       } catch (e) { }
     }
   },

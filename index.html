@@ -1,115 +1,30 @@
 <!DOCTYPE html>
-
 <html lang="ja">
-
 <head>
-
   <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1.0, ,user-scalable=no" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta name="description" content="地震学に役立つ各種地理データをまとめました。どこでも、簡易なデータ観察をお助けします。">
-  <meta name="google-site-verification" content="1Hpr51f3G0uXgpvGvUv6lh5H8kz9XLKK5AjL1eSZ2hI" />
-
+  <meta name="description" content="地震学に役立つ各種地理データをまとめました。どこでも、簡易なデータ観察をお助けします。" />
   <title>地震学地図</title>
-  <link rel="icon" type="image/x-icon" href="https://0quake.github.io/ZeroQuake_Website/favicon.ico">
+  <link rel="icon" type="image/x-icon" href="https://0quake.github.io/ZeroQuake_Website/favicon.ico" />
   <link rel="manifest" href="manifest.json" />
-  <link rel="stylesheet" href="js.lib/leaflet-1.2.0/leaflet.css" />
-  <script type="text/javascript" src="js.lib/leaflet-1.2.0/leaflet-src.js"></script>
-
-  <link rel="stylesheet" type="text/css" href="./js.lib/jquery/jquery-ui.min.css" />
-  <script type="text/javascript" src="./js.lib/jquery/jquery-3.6.3.min.js"></script>
-
-  <!-- <script type="text/javascript" src="./js.lib/jquery/ZeroClipboard2.0.2/ZeroClipboard.js"></script> -->
-  <script type="text/javascript" src="./js.lib/jquery/jquery.xdomainrequest.min.js"></script>
-  <script type="text/javascript" src="./js.lib/jquery/jquery-ui.min.js"></script>
-  <!--  <script type="text/javascript" src="./js.lib/jquery/jquery.ui.touch-punch.js"></script> -->
-  <script type="text/javascript" src="./js.lib/jquery/jquery.qrcode/jquery.qrcode.min.js"></script>
-  <script type="text/javascript" src="./js.lib/jquery/jquery.csv/jquery.csv.min.js"></script>
-
-  <!--  <script type="text/javascript" src="./js.lib/jquery/jquery.cookie.js"></script> -->
-  <script type="text/javascript" src="./js.lib/js.cookie.min.js"></script>
-  <link rel="stylesheet" href="./js.lib/jquery/jquery.alerts.css" type="text/css" media="all" />
-  <script type="text/javascript" src="./js.lib/jquery/jquery.alerts.js"></script>
-
-  <link rel="stylesheet" type="text/css" href="./js.lib/jquery/colorpicker/jquery.simple-color-picker.css" />
-  <script type="text/javascript" src="./js.lib/jquery/colorpicker/jquery.simple-color-picker.js"></script>
-  <script type="text/javascript" src="./js.lib/jquery/colorpicker/js/colorpicker.js"></script>
-  <link rel="stylesheet" type="text/css" href="./js.lib/jquery/colorpicker/css/colorpicker.css" />
-  <!-- <script type="text/javascript" src="./js.lib/jquery/ah-placeholder/jquery.ah-placeholder.js"></script> -->
-  <script type="text/javascript" src="js.lib/OSGeo/proj4js-combined.js"></script>
-
-  <script type="text/javascript" src="js.lib/exif.js"></script>
-  <script type="text/javascript" src="js.lib/geotiff.browserify.min.js"></script>
-  <link rel="stylesheet" type="text/css" href="js.lib/leaflet-plugin/leaflet.label/leaflet.label-gsi.css" />
-  <script type="text/javascript" src="js.lib/leaflet-plugin/leaflet.label/leaflet.label.js"></script>
-  <link rel="stylesheet" type="text/css" href="js.lib/leaflet-plugin/Control.MiniMap/Control.MiniMap-gsi.css" />
-  <script type="text/javascript" src="js.lib/leaflet-plugin/Control.MiniMap/Control.MiniMap-gsi.js"></script>
-  <script type="text/javascript" src="js.lib/leaflet-plugin/TileLayer.GeoJSON/TileLayer.GeoJSON-gsi.js"></script>
-  <script type="text/javascript" src="js.lib/leaflet-plugin/leaflet-omnivore/leaflet-omnivore.min.js"></script>
-
-  <link rel="stylesheet" type="text/css" href="js.lib/leaflet-plugin/leaflet.draw/leaflet.draw-gsi.css" />
-  <script type="text/javascript" src="js.lib/leaflet-plugin/leaflet.draw/leaflet.draw-gsi.js"></script>
-  <script type="text/javascript" src="js.lib/leaflet-plugin/Leaflet.Sync/L.Map.Sync.js"></script>
-  <script type="text/javascript" src="js.lib/leaflet-plugin/Leaflet.Geodesic/Leaflet.Geodesic.js"></script>
-
-  <script type="text/javascript" src="js.lib/leaflet-plugin/leaflet-hash/leaflet-hash-gsi.js"></script>
-  <script type="text/javascript" src="js.lib/html2canvas.js"></script>
-  <script type="text/javascript" src="js.lib/encoding/encoding.js"></script>
-  <script type="text/javascript" src="js.lib/NoSleep/NoSleep.min.js"></script>
-  <link rel="stylesheet" href="js.lib/leaflet-plugin/Leaflet.zoomslider-0.6.1/L.Control.Zoomslider.css" type="text/css" />
-  <script type="text/javascript" src="js.lib/leaflet-plugin/Leaflet.zoomslider-0.6.1/L.Control.Zoomslider.js"></script>
-
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Sans+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" />
   <link rel="stylesheet" type="text/css" href="./css/gsimaps.css" />
-  <script type="text/javascript" src="js/setting.js"></script>
-  <script type="text/javascript" src="js/tooltip.js"></script>
-  <script type="text/javascript" src="js/gsimaps.js"></script>
-  <script type="text/javascript" src="js/custom_layers.js"></script>
-  <script type="text/javascript" src="js/extend_jqlibs.js"></script>
-
-  <script type="text/javascript" src="js/photo.js"></script>
-
-  <script type="text/javascript" src="js/pc.js"></script>
-
-  <script type="text/javascript" src="js/muni.js"></script>
-  <script type="text/javascript" src="js/jiki.js"></script>
-
-  <script type="text/javascript" src="js/multilang.js"></script>
-
-  <script type="text/javascript">
-    GSI.GLOBALS.isCreditShow = true;
-  </script>
-
-  <noscript>
-    <div class="noscript">
-      JavaScriptを有効にしてご覧ください。
-    </div>
-  </noscript>
-  <script type="text/javascript">
-    if (L.Browser.ie) {
-
-      // 202303
-      // ieの場合は別ブラウザ推奨ページへ
-      setTimeout(function () {
-        location.href = "/deprecated.html";
-      }, 0);
-
-      // window.onload = function () {
-      //   document.getElementById("incompatible").style.display = 'block';
-      //   document.getElementById("header").style.display = 'none';
-      //   document.getElementById("topmessage").style.display = 'none';
-      //   document.getElementById("measure").style.display = 'none';
-      // };
-    }
-  </script>
+  <link rel="stylesheet" type="text/css" href="./css/dads-gsi.css" />
+  <link rel="stylesheet" type="text/css" href="./css/maplibre.css" />
 </head>
-
-<body>
-  <div id="incompatible">
-    地震学地図は Microsoft Edge, Google Chrome, Mozilla Firefox, Apple Safari でご利用ください。<br>
-    （これらのブラウザでこのメッセージが表示されている場合は、キャッシュデータの削除をお試しください。）
+<body class="ml-body">
+  <!-- 印刷専用ヘッダー -->
+  <div id="printHeader" class="print-only">
+    <h1 id="printTitleOutput">地震学地図</h1>
+    <div id="printMetaOutput"></div>
   </div>
-  <div id="header" class="logo_s">
 
+  <!-- 地理院地図ヘッダー（index.html から流用） -->
+  <header id="header" class="logo_s">
     <div class="logoarea">
       <a style="text-decoration:none;" href="">
         <div id="title_logo_upper">地震学地図</div>
@@ -117,19 +32,166 @@
       </a>
     </div>
 
-    <div class="magnifyingglass">
-      <img name="magnifyimage" id="magnifyimage" src="./image/system/search.png" />
-    </div>
-
-    <form name="search_f" id="search_f" autocomplete="off">
-      <input name="query" id="query" value="" type="search" placeholder="例：剱岳 / 金沢市木ノ新保町 / 35度0分0秒 135度0分0秒 / 35.00 135.00 / 54SUE83694920" />
+    <form name="search_f" id="search_f" autocomplete="off" role="search">
+      <button type="button" class="magnifyingglass" id="searchIconBtn" title="検索" aria-label="検索を実行">
+        <img name="magnifyimage" id="magnifyimage" src="./image/system/search.png" alt="" />
+      </button>
+      <input name="query" id="query" value="" type="search" aria-label="地名または緯度経度を検索" placeholder="例：剱岳 / 金沢市木ノ新保町 / 35.68 139.77" />
+      <div id="searchResults" class="ml-search-results" style="display:none;" role="region" aria-label="検索候補"></div>
     </form>
 
-    <div class="gsi-header-tools"></div>
+    <div class="gsi-header-tools">
+      <button type="button" id="resetViewBtn" class="gsi-header-tool-icon withtitle ml-tool-reload" title="初期表示に戻せます" aria-label="初期表示に戻す" style="background-image:url(./image/system/tool-icon-reload.png);">
+        <span class="title">初期表示</span>
+      </button>
+      <button type="button" id="printBtn" class="gsi-header-tool-icon withtitle" title="印刷" aria-label="印刷・画像保存" style="background-image:url(./image/system/tool-icon-print.png);">
+        <span class="title">印刷</span>
+      </button>
+      <button type="button" id="shareBtn" class="gsi-header-tool-icon withtitle" title="共有・保存" aria-label="表示URLをコピー" style="background-image:url(./image/system/tool-icon-share.png);">
+        <span class="title">共有</span>
+      </button>
+      <button type="button" id="settingBtn" class="gsi-header-tool-icon withtitle" title="表示設定" aria-label="設定" style="background-image:url(./image/system/tool-icon-setting.png);">
+        <span class="title">設定</span>
+      </button>
+      <button type="button" id="toolMenuBtn" class="gsi-header-tool-icon withtitle" title="ツール" aria-label="ツール" aria-expanded="false" aria-controls="toolRightPanel" style="background-image:url(./image/system/tool-icon-tool.png);">
+        <span class="title">ツール</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 地図 -->
+  <div id="map"></div>
+  <!-- 比較用セカンドマップ（並べて比較 / 重ねて比較） -->
+  <div id="compareMap" class="ml-compare-map" style="display:none;" aria-label="比較用地図"></div>
+  <div id="compareToolbar" class="ml-compare-toolbar" style="display:none;">
+    <label for="compareBasemapSelect">比較地図</label>
+    <select id="compareBasemapSelect" aria-label="比較する背景地図"></select>
+    <label class="ml-compare-sync"><input type="checkbox" id="compareSyncCheck" checked /> 連動</label>
+    <button type="button" id="compareCloseBtn">比較を終了</button>
+  </div>
+  <div id="compareSlider" class="ml-compare-slider" style="display:none;" role="slider" aria-label="比較境界を左右に移動" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">
+    <span class="ml-compare-handle" aria-hidden="true">⇄</span>
   </div>
 
-  <div id="topmessage"></div>
-  <div id="map"></div>
+  <!-- Upstream「ツール」右パネル -->
+  <aside id="toolRightPanel" class="gsi-menu-rightpanel ml-tool-panel" aria-label="ツール" style="display:none;">
+    <ul>
+      <li>
+        <button type="button" class="ml-tool-item" data-tool="sakuzu" title="点、線、面などを作図できます" style="background-image:url(./image/system/tool/tool-sakuzu.png);">
+          <span class="title">作図・ﾌｧｲﾙ</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ml-tool-item" data-tool="measure" title="距離や面積を計測できます" style="background-image:url(./image/system/tool/tool-keisoku.png);">
+          <span class="title">計測</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ml-tool-item" data-tool="danmen" title="任意の地点間の断面図を作成できます" style="background-image:url(./image/system/tool/tool-danmen.png);">
+          <span class="title">断面図</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ml-tool-item" data-tool="splitwindow" title="2つの地図を並べて比較できます" style="background-image:url(./image/system/tool/tool-narabete.png);">
+          <span class="title">並べて比較</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" class="ml-tool-item" data-tool="comparisonmap" title="2つの地図の境界を左右にスライドさせて比較できます" style="background-image:url(./image/system/tool/tool-kasanete.png);">
+          <span class="title">重ねて比較</span>
+        </button>
+      </li>
+      <li>
+        <button type="button" id="toolOtherBtn" class="ml-tool-item" data-tool="other" title="その他ツール" aria-expanded="false" aria-controls="toolOtherPopup" style="background-image:url(./image/system/tool/tool-sonota.png);">
+          <span class="title">その他</span>
+        </button>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- 「その他」サブパネル -->
+  <div id="toolOtherPopup" class="gsi-menu-popuppanel ml-tool-popup" role="region" aria-label="その他ツール" style="display:none;">
+    <button type="button" class="ml-tool-popup-item" data-tool="jihoku" title="磁北線を表示します（ZL11以上・公式偏角データ）" style="background-image:url(./image/system/tool/tool-jihoku.png);">
+      <span class="title">磁北線</span>
+    </button>
+    <button type="button" class="ml-tool-popup-item" data-tool="toukyoken" title="指定した地点からの等距離の場所を線で表示します" style="background-image:url(./image/system/tool/tool-toukyo.png);">
+      <span class="title">等距圏</span>
+    </button>
+    <button type="button" class="ml-tool-popup-item" data-tool="houiline" title="指定した地点からの方位線を表示します" style="background-image:url(./image/system/tool/tool-houi.png);">
+      <span class="title">方位線</span>
+    </button>
+    <button type="button" class="ml-tool-popup-item" data-tool="placecode" title="中心位置の場所情報コードを表示できます" style="background-image:url(./image/system/tool/tool-uplace.png);">
+      <span class="title">場所情報<br>コード</span>
+    </button>
+    <button type="button" class="ml-tool-popup-item" data-tool="outsidetile" title="地理院タイル以外のタイルデータを表示できます" style="background-image:url(./image/system/tool/tool-gaibu.png);">
+      <span class="title">外部タイル</span>
+    </button>
+  </div>
+
+  <!-- 計測・断面図・作図モード操作バー -->
+  <div id="toolActionBar" class="ml-tool-actionbar" style="display:none;" role="region" aria-label="ツール操作バー">
+    <div id="measureModeSwitch" class="ml-measure-switch" style="display:none;" role="group" aria-label="計測モード">
+      <button type="button" id="measureDistBtn" class="on">距離</button>
+      <button type="button" id="measureAreaBtn">面積</button>
+    </div>
+    <div id="toolActionText" class="ml-tool-actiontext">地図をクリックして開始してください</div>
+    <div class="ml-tool-actionbtns">
+      <button type="button" id="toolDrawProfileBtn" class="ml-btn-primary" style="display:none;">断面図を作成</button>
+      <button type="button" id="toolFinishShapeBtn" class="ml-btn-primary" style="display:none;">確定</button>
+      <button type="button" id="toolExportGeojsonBtn" style="display:none;">GeoJSON</button>
+      <button type="button" id="toolExportKmlBtn" style="display:none;">KML</button>
+      <button type="button" id="toolUndoBtn">元に戻す</button>
+      <button type="button" id="toolClearBtn">クリア</button>
+      <button type="button" id="toolDoneBtn">終了</button>
+    </div>
+  </div>
+
+  <!-- 中心十字線（gsimaps.css の .gsi_centercross をそのまま流用） -->
+  <div id="centerCross" class="gsi_centercross" aria-hidden="true"></div>
+
+  <!-- 左上の「地図」ボタン（gsimaps.css の .gsi-mapmenu-btn をそのまま流用） -->
+  <button type="button" id="mapMenuOpenBtn" class="gsi-mapmenu-btn" aria-expanded="false" aria-controls="mapMenuContainer" aria-label="地図の選択パネルを開く" style="white-space:nowrap;">
+    <img src="./image/map/layer_map.png" title="地図を選択" alt="" />
+    <div>地図</div>
+  </button>
+
+  <!-- 左サイドパネル（gsimaps.css の .gsi-mapmenu-container / .gsi-maplistpanel-container / .gsi-showingmaplistpanel-container をそのまま流用） -->
+  <aside id="mapMenuContainer" class="gsi-mapmenu-container" aria-label="地図の選択" style="display:none;">
+    <button type="button" id="mapMenuCloseBtn" class="close-btn" title="閉じる" aria-label="地図の選択パネルを閉じる"></button>
+
+    <div class="gsi-maplistpanel-container" id="mapListPanel">
+      <div class="gsi-basemappanel-container">
+        <ul id="basemapList"></ul>
+      </div>
+      <div class="gsi-maplist-contentframe">
+        <div class="gsi-maplist-headerframe">
+          <div class="title">地図の種類</div>
+        </div>
+        <div class="gsi-maplist-searchframe" style="display:block;">
+          <input id="layerSearchInput" type="search" aria-label="レイヤー名で絞り込み" placeholder="レイヤー名で絞り込み..." />
+        </div>
+        <div class="gsi-maplist-contentcontainer">
+          <div id="layerTreeContainer" class="scroll-frame">
+            <div style="padding:10px;text-align:center;color:#666;">レイヤー一覧を読み込み中...</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gsi-showingmaplistpanel-container" id="showingMapListPanel">
+      <div class="gsi-showingmaplist-contentframe">
+        <div class="gsi-showingmaplist-headerframe">
+          <div class="title">選択中の地図</div>
+          <button type="button" id="clearAllLayersBtn" class="normalbutton reset-button" title="選択中の地図をすべて解除します。">リセット</button>
+        </div>
+        <div class="gsi-showingmaplist-scrollframe">
+          <ul id="selectedLayerList" class="viewlistdialog_ul"></ul>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ズームレベル案内（index.html からそのまま流用） -->
   <div class="leaflet-control-flatpanel leaflet-control" id="zoomGuidePanel" style="display: none;z-index: 2;position: absolute;right: 10px;bottom: 35px;">
     <div class="leaflet-control-crpanel" id="zoomGuideMinMax" style="border-radius: 5px 5px 0px 0px;">この情報はズームmin～maxで表示されます。</div>
     <div class="leaflet-control-crpanel">なお、整備範囲が全国であるとは限りません。</div>
@@ -139,13 +201,556 @@
     </div>
   </div>
 
-  <canvas id="measure" width="0" height="0" style="visibility:hidden;position:absolute;"></canvas>
-  <!-- test10 -->
+  <!-- 右下・折り畳み凡例パネル（gsimaps.css の .seismaps-legend-panel をそのまま流用） -->
+  <section id="seismapsLegendPanel" class="seismaps-legend-panel" aria-label="凡例" hidden>
+    <button
+      id="seismapsLegendToggle"
+      type="button"
+      class="seismaps-legend-header"
+      aria-expanded="true"
+      aria-controls="seismapsLegendBody"
+    >
+      <span class="seismaps-legend-heading">
+        <span>凡例</span>
+        <span id="seismapsLegendCount" class="seismaps-legend-count">0</span>
+      </span>
+      <span class="seismaps-legend-caret" aria-hidden="true"></span>
+    </button>
+    <div id="seismapsLegendBody" class="seismaps-legend-body"></div>
+  </section>
 
-  <script src="https://unpkg.com/sql.js@0.3.2/js/sql.js"></script>
-  <script src="./js/Leaflet.TileLayer.MBTiles.js"></script>
+  <!-- 左下フッター（gsimaps.css の .gsi-footer-container を流用） -->
+  <footer id="gsiFooter" class="gsi-footer-container" aria-label="座標・ズーム・出典">
+    <div class="item-frame">
+      <span id="statusCoords" class="inline">北緯 36.50° 東経 138.00°</span>
+      <span id="statusZoom" class="inline heading zoom">ZL 5.0</span>
+      <span id="statusAttrib" class="inline ml-footer-attrib">
+        <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- 印刷専用凡例・出典 -->
+  <div id="printFooter" class="print-only">
+    <div id="printLegendArea"></div>
+    <div id="printAttribution"></div>
+  </div>
+
+  <!-- 読み込み中 / 通知 -->
+  <div id="loadingToast" class="gsi_modal_loadingmessage_frame ml-toast" role="status" aria-live="polite" style="display:none;">
+    <div class="gsi_modal_loadingmessage_content">ファイルを読み込んでいます...</div>
+  </div>
+  <div id="notifyToast" class="ml-notify-toast" role="status" aria-live="polite" style="display:none;"></div>
+  <div id="drawTooltip" class="ml-draw-tooltip" style="display:none;" aria-hidden="true"></div>
+
+  <!-- モーダル背景オーバーレイ -->
+  <div id="dialogBackdrop" class="ml-dialog-backdrop" style="display:none;" aria-hidden="true"></div>
+
+  <!-- 印刷ダイアログ（.gsi_dialog をそのまま流用） -->
+  <div id="printModal" class="gsi_dialog ml-dialog" role="dialog" aria-modal="true" aria-labelledby="printModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="printModalTitle" class="title">印刷 / 画像保存</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="printModal" title="閉じる" aria-label="印刷ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-form-row">
+        <label for="printTitleInput">地図のタイトル</label>
+        <input id="printTitleInput" type="text" class="ml-form-input" value="地震学地図" />
+      </div>
+      <div class="ml-form-row">
+        <label><input id="printIncludeLegend" type="checkbox" checked /> 印刷時に凡例と出典を含める</label>
+      </div>
+      <p class="ml-dialog-note">現在の表示範囲をそのまま印刷、または PNG 画像として保存します。</p>
+      <div class="ml-dialog-actions">
+        <button type="button" id="doPngExportBtn">PNG で保存</button>
+        <button type="button" id="doPrintBtn" class="ml-btn-primary">印刷する</button>
+        <button type="button" data-close-modal="printModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 設定ダイアログ（.gsi_dialog をそのまま流用） -->
+  <div id="settingModal" class="gsi_dialog ml-dialog" role="dialog" aria-modal="true" aria-labelledby="settingModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="settingModalTitle" class="title">設定</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="settingModal" title="閉じる" aria-label="設定ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-form-row">
+        <label><input id="settingCenterCross" type="checkbox" checked /> 中心十字線を表示する</label>
+      </div>
+      <div class="ml-form-row">
+        <label><input id="settingZoomGuide" type="checkbox" checked /> 表示ズームの案内を表示する</label>
+      </div>
+      <div class="ml-dialog-actions">
+        <button type="button" data-close-modal="settingModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 解説ダイアログ（.gsi_dialog をそのまま流用） -->
+  <div id="infoModal" class="gsi_dialog ml-dialog ml-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="infoModalTitle" class="title">解説</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="infoModal" title="閉じる" aria-label="解説ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div id="infoModalBody" class="gsi_dialog_content ml-dialog-body ml-info-body"></div>
+  </div>
+
+  <!-- 作図・ファイル（本家 GSI.SakuzuDialog） -->
+  <section id="sakuzuPanel" class="gsi_dialog ml-sakuzu-dialog" role="region" aria-labelledby="sakuzuPanelTitle" style="display:none;">
+    <div class="gsi_dialog_header" id="sakuzuPanelHeader">
+      <div id="sakuzuPanelTitle" class="title">作図・ファイル</div>
+      <button type="button" id="sakuzuPanelCloseBtn" class="ml-dialog-close" title="閉じる" aria-label="作図・ファイルパネルを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content gsi_sakuzu_dialog_frame">
+      <!-- 本家 _createTopPanelToolbar 準拠 -->
+      <div class="gsi_sakuzu_dialog_modeselect" role="toolbar" aria-label="作図ツールバー">
+        <a id="sakuzuFileOpenBtn" href="javascript:void(0);" title="ファイルから読込（GeoJSON / KML / GPX / CSV）" aria-label="ファイルから読込">
+          <img src="./image/sakuzu/icon_fileopen.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a id="sakuzuFileSaveBtn" class="disabled" href="javascript:void(0);" title="ファイルに保存" aria-label="ファイルに保存">
+          <img src="./image/sakuzu/icon_filesave.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <img class="sep" src="./image/sakuzu/toolbar_sep.png" alt="" aria-hidden="true" style="margin-left:4px;margin-right:5px;width:1px;height:20px;" />
+        <a href="javascript:void(0);" class="point" data-sakuzu-type="point" title="マーカー（点）を追加" aria-label="点を追加">
+          <img src="./image/sakuzu/icon_mark.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="point_circle" data-sakuzu-type="point_circle" title="円形マーカーを追加" aria-label="円形マーカーを追加">
+          <img src="./image/sakuzu/icon_markc.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="line" data-sakuzu-type="line" title="線を追加" aria-label="線を追加">
+          <img src="./image/sakuzu/icon_line.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="polygon" data-sakuzu-type="polygon" title="面を追加" aria-label="面を追加">
+          <img src="./image/sakuzu/icon_polygon.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="circle" data-sakuzu-type="circle" title="円を追加（測地線）" aria-label="円を追加">
+          <img src="./image/sakuzu/icon_circle.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="point_text" data-sakuzu-type="point_text" title="テキストを追加" aria-label="テキストを追加">
+          <img src="./image/sakuzu/icon_text.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <a href="javascript:void(0);" class="freehand" data-sakuzu-type="freehand" title="フリーハンドで描く" aria-label="フリーハンドで描く">
+          <img src="./image/sakuzu/icon_freehand.png" alt="" style="width:24px;height:24px;" />
+        </a>
+        <div style="clear:both;"></div>
+      </div>
+
+      <!-- 本家 _createTopPanelList 準拠 -->
+      <div class="gsi-sakuzudialog-list-container">
+        <ul id="sakuzuFeatureList"></ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 作図情報入力ダイアログ（本家 GSI.SakuzuInfoEditDialog・独立フローティング） -->
+  <div id="sakuzuInfoEditDialog" class="gsi_dialog ml-sakuzu-infoedit-dialog" role="dialog" aria-labelledby="sakuzuInfoEditTitle" style="display:none;">
+    <div class="gsi_dialog_header gsi-sakuzuinfoedit-dialog-header" id="sakuzuInfoEditHeader">
+      <div id="sakuzuInfoEditTitle" class="gsi-sakuzuinfoedit-dialog-title"><span class="strong">点</span>の情報入力</div>
+    </div>
+    <div class="gsi_dialog_content gsi-sakuzuinfoedit-dialog-content-contentframe">
+      <div class="gsi-sakuzuinfoedit-dialog-content">
+        <!-- マーカー編集（本家 GSI.SakuzuListItem.POINT / GSI.IconSelector） -->
+        <div id="sakuzuMarkerFields" class="gsi_sakuzu_dialog_pointedit" style="display:none;">
+          <table>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;">アイコン:</td>
+                <td><img id="sakuzuSelectedIconImg" class="ml-sakuzu-icon-trigger" src="https://maps.gsi.go.jp/portal/sys/v4/symbols/080.png" alt="選択中のアイコン" title="クリックしてアイコンを選択" /></td>
+                <td style="white-space:nowrap;">&nbsp;&nbsp;拡大率:</td>
+                <td>
+                  <select id="sakuzuIconScaleSelect" aria-label="アイコンの拡大率">
+                    <option value="0.5">0.5</option>
+                    <option value="1.0" selected>1.0</option>
+                    <option value="1.5">1.5</option>
+                    <option value="2.0">2.0</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="sakuzuIconPopup" class="ml-sakuzu-icon-popup" style="display:none;">
+            <div id="sakuzuIconGrid" class="ml-sakuzu-icon-grid" role="listbox" aria-label="マーカー記号一覧"></div>
+          </div>
+        </div>
+
+        <!-- テキスト編集（本家 GSI.SakuzuListItem.POINT_TEXT / DivIcon） -->
+        <div id="sakuzuTextFields" class="gsi_sakuzu_dialog_pointedit" style="display:none;">
+          <div class="gsi_sakuzu_dialog_pointedit_textmessage_frame">
+            <div id="sakuzuTextMsg" class="gsi_sakuzu_dialog_pointedit_textmessage">地図上に表示するテキストを入力してください</div>
+            <a id="sakuzuTextModeBtn" class="gsi_sakuzu_dialog_pointedit_textmode_btn" href="javascript:void(0);">HTML入力に切り替え</a>
+          </div>
+          <textarea id="sakuzuTextContent" class="gsi_sakuzu_dialog_pointedit_textarea textmode" placeholder="テキストを入力"></textarea>
+          <div id="sakuzuTextStyleFrame" class="gsi_sakuzu_dialog_pointedit_text_style_frame">
+            <select id="sakuzuTextSize" class="font_size_select" aria-label="文字サイズ"></select>
+            <a id="sakuzuTextBoldBtn" class="font_bold_btn" href="javascript:void(0);" title="太字" aria-pressed="false"></a>
+            <a id="sakuzuTextItalicBtn" class="font_italic_btn" href="javascript:void(0);" title="斜体" aria-pressed="false"></a>
+            <a id="sakuzuTextUnderlineBtn" class="font_underline_btn" href="javascript:void(0);" title="下線" aria-pressed="false"></a>
+            <a id="sakuzuTextColorBtn" class="color_btn ml-sakuzu-colorbtn" href="javascript:void(0);" title="文字色">
+              <div id="sakuzuTextColorBar"></div>
+              <input id="sakuzuTextColor" type="color" value="#000000" aria-label="文字色" />
+            </a>
+            <a id="sakuzuTextBgColorBtn" class="background_color_btn ml-sakuzu-colorbtn" href="javascript:void(0);" title="背景色">
+              <div id="sakuzuTextBgColorBar"></div>
+              <input id="sakuzuTextBgColor" type="color" value="#ffffff" aria-label="背景色" />
+            </a>
+            <label class="ml-sakuzu-bgtrans"><input id="sakuzuTextBgTransparent" type="checkbox" checked />透明</label>
+          </div>
+        </div>
+
+        <!-- ライン編集（本家 _createLineEditPanel） -->
+        <div id="sakuzuLineFields" class="lineedit-panel gsi_sakuzu_dialog_lineedit" style="display:none;">
+          <div id="sakuzuGeodesicRow" style="display:none;margin-bottom:4px;">
+            <input id="sakuzuGeoTaiken" type="radio" name="sakuzuGeodesic" value="1" class="normalcheck" />
+            <label for="sakuzuGeoTaiken">大圏航路</label>
+            <input id="sakuzuGeoToukaku" type="radio" name="sakuzuGeodesic" value="0" class="normalcheck" checked />
+            <label for="sakuzuGeoToukaku">等角航路</label>
+          </div>
+          <table>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;">線幅:</td>
+                <td>
+                  <select id="sakuzuWeightInput" aria-label="線幅">
+                    <option value="1">1px</option>
+                    <option value="3" selected>3px</option>
+                    <option value="5">5px</option>
+                    <option value="10">10px</option>
+                    <option value="15">15px</option>
+                    <option value="25">25px</option>
+                  </select>
+                </td>
+                <td style="white-space:nowrap;">&nbsp;&nbsp;線色:</td>
+                <td><input id="sakuzuColorInput" type="color" value="#e65100" class="color_select" aria-label="線色" /></td>
+                <td style="white-space:nowrap;">&nbsp;&nbsp;線種:</td>
+                <td>
+                  <select id="sakuzuLineTypeSelect" aria-label="線の種類">
+                    <option value="normal" selected>実線</option>
+                    <option value="dash">破線</option>
+                    <option value="dot">点線</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <table style="width:100%;">
+            <tbody>
+              <tr>
+                <td style="width:130px;white-space:nowrap;">線の透過率:<input id="sakuzuLineOpacityText" type="text" class="line-opacity" value="0" aria-label="線の透過率" />%</td>
+                <td style="padding:4px 4px 4px 8px;"><input id="sakuzuLineOpacityInput" type="range" min="0" max="100" value="0" style="width:100%;" aria-label="線の透過率スライダー" /></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- ポリゴン塗り編集（本家 _createPolygonEditPanel） -->
+        <div id="sakuzuFillFields" class="polygon-panel gsi_sakuzu_dialog_filledit" style="display:none;">
+          <table>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;">塗潰し色:</td>
+                <td><input id="sakuzuFillColorInput" type="color" value="#e65100" class="color_select" aria-label="塗潰し色" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <table style="width:100%;">
+            <tbody>
+              <tr>
+                <td style="width:142px;white-space:nowrap;">塗潰しの透過率:<input id="sakuzuFillOpacityText" type="text" class="fill-opacity" value="75" aria-label="塗潰しの透過率" />%</td>
+                <td style="padding:4px 0 4px 8px;"><input id="sakuzuFillOpacityInput" type="range" min="0" max="100" value="75" style="width:100%;" aria-label="塗潰しの透過率スライダー" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <div id="sakuzuPolyInnerWrap" class="gsi_sakuzu_dialog_edit_removeframe" style="display:none;margin:4px 0;">
+            <a id="sakuzuPolyInnerBtn" class="plyinnerbtn" href="javascript:void(0);">ポリゴン中抜き</a>
+          </div>
+        </div>
+
+        <!-- 円半径編集（本家 _createCircleEditPanel） -->
+        <div id="sakuzuCircleFields" style="display:none;margin-top:4px;">
+          <table>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;">半径:</td>
+                <td><input id="sakuzuCircleRadius" type="text" class="circle_input" value="10000" aria-label="半径" /></td>
+                <td>
+                  <select id="sakuzuCircleUnit" aria-label="半径の単位">
+                    <option value="m" selected>m</option>
+                    <option value="km">km</option>
+                  </select>
+                </td>
+                <td id="sakuzuCircleDiameter" class="ml-sakuzu-diameter"></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div id="sakuzuMarkerRadiusFields" style="display:none;margin-top:4px;">
+          <table>
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;">半径:</td>
+                <td><input id="sakuzuMarkerRadius" type="text" class="circle_input" value="8" style="width:64px;" aria-label="円形マーカー半径" /></td>
+                <td>px</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 情報編集（本家 gsi_sakuzu_dialog_infoedit） -->
+        <div class="gsi_sakuzu_dialog_infoedit">
+          <table style="width:100%;">
+            <tbody>
+              <tr>
+                <td style="white-space:nowrap;width:38px;">名称:</td>
+                <td><input id="sakuzuNameInput" type="text" class="inputtext" placeholder="(例:A図書館)" style="width:100%;" /></td>
+              </tr>
+            </tbody>
+          </table>
+          <a id="sakuzuToggleInfoMode" class="toggleinfobtn" href="javascript:void(0);">表形式で入力</a>
+          <div id="sakuzuInfoTableWrap" class="tableframe" style="display:none;">
+            <table style="width:100%;">
+              <thead>
+                <tr><td style="width:32%;white-space:nowrap;">項目名</td><td colspan="3">値</td></tr>
+              </thead>
+              <tbody id="sakuzuInfoTableBody"></tbody>
+            </table>
+          </div>
+          <textarea id="sakuzuDescInput" wrap="off" class="inputtextarea" style="height:88px;width:100%;margin-top:2px;"></textarea>
+        </div>
+
+        <!-- 単体削除（本家 gsi_sakuzu_dialog_edit_removeframe） -->
+        <div id="sakuzuRemoveFrame" class="gsi_sakuzu_dialog_edit_removeframe" style="display:none;">
+          <a id="sakuzuDeleteItemBtn" href="javascript:void(0);">この作図を削除</a>
+        </div>
+
+        <!-- OK / キャンセル（本家 gsi_sakuzu_dialog_okcancel） -->
+        <div class="button-panel gsi_sakuzu_dialog_okcancel">
+          <a id="sakuzuCommitBtn" class="normalbutton" href="javascript:void(0);">OK</a>
+          <a id="sakuzuBackBtn" class="normalbutton" href="javascript:void(0);">キャンセル</a>
+        </div>
+
+        <!-- ポリゴン中抜きオーバーレイ（本家 gsi_sakuzu_dialog_edit_polyinner） -->
+        <div id="sakuzuPolyInnerOverlay" class="gsi_sakuzu_dialog_edit_polyinner" style="display:none;">
+          <div class="gsi_sakuzu_dialog_edit_polyinner_inner">
+            <div class="gsi_sakuzu_dialog_edit_polyinner_message">ポリゴン内をクリックして穴を作成してください。ダブルクリックまたは下のボタンで確定します。</div>
+            <div class="gsi_sakuzu_dialog_edit_polyinner_btnframe">
+              <a id="sakuzuPolyInnerDoneBtn" class="normalbutton" href="javascript:void(0);">中抜きを確定</a>
+              <a id="sakuzuPolyInnerCancelBtn" class="normalbutton" href="javascript:void(0);" style="margin-top:4px;">中止</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ファイル読込ウィンドウ（本家 GSI.SakuzuLoadFileWindow） -->
+  <div id="sakuzuLoadWindow" class="gsi-topmostwindow-container gsi-sakuzu-load-window" role="dialog" aria-modal="true" aria-label="作図ファイル読込" style="display:none;">
+    <div class="frame">
+      <div class="message">ファイルを選択してください（GeoJSON / KML / GPX / CSV、複数選択可）</div>
+      <div class="fileload-frame">
+        <input id="sakuzuFileInput" type="file" multiple accept=".geojson,.json,.kml,.gpx,.csv,text/csv,application/geo+json,application/json,application/vnd.google-earth.kml+xml" />
+      </div>
+      <div class="button-frame">
+        <a id="sakuzuLoadExecBtn" class="normalbutton" href="javascript:void(0);">読込を開始</a>
+        <a id="sakuzuLoadCancelBtn" class="normalbutton" href="javascript:void(0);">キャンセル</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ファイル保存ウィンドウ（本家 GSI.SakuzuSaveFileWindow） -->
+  <div id="sakuzuSaveWindow" class="gsi-topmostwindow-container gsi-sakuzu-save-window" role="dialog" aria-modal="true" aria-label="作図ファイル保存" style="display:none;">
+    <div class="frame">
+      <div class="message">
+        <div>保存する形式を選択してください。</div>
+        <div class="small">作図した内容をKML形式またはGeoJSON形式で保存します。</div>
+      </div>
+      <div class="selectframe">
+        <input id="sakuzuSaveFmtKml" type="radio" name="sakuzuSaveFmt" value="kml" class="normalcheck" checked />
+        <label for="sakuzuSaveFmtKml">KML形式</label>
+        <input id="sakuzuSaveFmtGeojson" type="radio" name="sakuzuSaveFmt" value="geojson" class="normalcheck" />
+        <label for="sakuzuSaveFmtGeojson">GeoJSON形式</label>
+      </div>
+      <div class="filename-frame">
+        ファイル名:<input id="sakuzuSaveName" type="text" value="sakuzu" />
+      </div>
+      <div class="textarea-frame">
+        <textarea id="sakuzuSavePreview" wrap="off" readonly aria-label="保存データプレビュー"></textarea>
+      </div>
+      <div class="button-frame">
+        <a id="sakuzuSaveExecBtn" class="normalbutton" href="javascript:void(0);">上記内容で保存</a>
+        <a id="sakuzuSaveBackBtn" class="normalbutton" href="javascript:void(0);">キャンセル</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 断面図ダイアログ（Upstream GSI.ElevationLoader + 断面図 移植） -->
+  <div id="danmenModal" class="gsi_dialog ml-dialog ml-dialog-wide" role="dialog" aria-modal="true" aria-labelledby="danmenModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="danmenModalTitle" class="title">断面図</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="danmenModal" title="閉じる" aria-label="断面図ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-danmen-controls">
+        <div class="ml-radio-group" role="radiogroup" aria-label="基準標高">
+          <label><input type="radio" name="danmenBase" value="low" checked /> 最低標高基準</label>
+          <label><input type="radio" name="danmenBase" value="zero" /> 0m基準</label>
+        </div>
+        <label class="ml-check-inline"><input type="checkbox" id="danmenFlatCheck" /> フラット (1:1)</label>
+      </div>
+      <div id="danmenSummary" class="ml-danmen-summary"></div>
+      <div id="danmenHoverInfo" class="ml-danmen-hover">グラフ上にカーソルを合わせると標高・距離・DEM種別を表示します</div>
+      <div id="danmenChart" class="ml-danmen-chart"></div>
+      <div class="ml-dialog-actions">
+        <button type="button" id="danmenSavePngBtn">PNG</button>
+        <button type="button" id="danmenSaveCsvBtn">CSV</button>
+        <button type="button" id="danmenSaveGeojsonBtn">GeoJSON</button>
+        <button type="button" id="danmenSaveKmlBtn">KML</button>
+        <button type="button" data-close-modal="danmenModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 等距圏ダイアログ（Upstream GSI.ToukyokenDialog 移植） -->
+  <div id="toukyokenModal" class="gsi_dialog ml-dialog" role="dialog" aria-modal="true" aria-labelledby="toukyokenModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="toukyokenModalTitle" class="title">等距圏</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="toukyokenModal" title="閉じる" aria-label="等距圏ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-form-row">
+        <div class="ml-center-row">
+          <span id="toukyokenCenterText">基点: 地図中心</span>
+          <button type="button" id="toukyokenPickBtn">地図上で指定</button>
+          <button type="button" id="toukyokenUseCenterBtn">中心に戻す</button>
+        </div>
+      </div>
+      <div class="ml-form-grid">
+        <div class="ml-form-row">
+          <label for="toukyokenInterval">間隔</label>
+          <div class="ml-inline-input">
+            <input id="toukyokenInterval" type="number" class="ml-form-input" value="100" min="1" step="10" />
+            <select id="toukyokenUnit" aria-label="単位">
+              <option value="km" selected>km</option>
+              <option value="m">m</option>
+            </select>
+          </div>
+        </div>
+        <div class="ml-form-row">
+          <label for="toukyokenCount">本数（1〜10）</label>
+          <input id="toukyokenCount" type="number" class="ml-form-input" value="5" min="1" max="10" />
+        </div>
+      </div>
+      <div class="ml-style-row">
+        <label>色 <input id="toukyokenColor" type="color" value="#00695c" /></label>
+        <label>太さ <input id="toukyokenWeight" type="number" min="1" max="8" value="2" step="0.5" class="ml-num-sm" /></label>
+        <label>不透明度 <input id="toukyokenOpacity" type="number" min="10" max="100" value="85" step="5" class="ml-num-sm" />%</label>
+      </div>
+      <div class="ml-dialog-actions">
+        <button type="button" id="toukyokenClearBtn">消去</button>
+        <button type="button" id="toukyokenApplyBtn" class="ml-btn-primary">表示</button>
+        <button type="button" data-close-modal="toukyokenModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 方位線ダイアログ（Upstream GSI.HouiLineDialog 移植） -->
+  <div id="houilineModal" class="gsi_dialog ml-dialog" role="dialog" aria-modal="true" aria-labelledby="houilineModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="houilineModalTitle" class="title">方位線</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="houilineModal" title="閉じる" aria-label="方位線ダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-form-row">
+        <div class="ml-center-row">
+          <span id="houilineCenterText">基点: 地図中心</span>
+          <button type="button" id="houilinePickBtn">地図上で指定</button>
+          <button type="button" id="houilineUseCenterBtn">中心に戻す</button>
+        </div>
+      </div>
+      <div class="ml-form-row">
+        <div class="ml-radio-group" role="radiogroup" aria-label="方向数">
+          <label><input type="radio" name="houilineDir" value="4" /> 4方向</label>
+          <label><input type="radio" name="houilineDir" value="8" checked /> 8方向</label>
+          <label><input type="radio" name="houilineDir" value="16" /> 16方向</label>
+          <label><input type="radio" name="houilineDir" value="1" /> 角度を指定</label>
+        </div>
+      </div>
+      <div class="ml-form-row">
+        <label for="houilineAngle">指定角度（0°=北、時計回り）</label>
+        <input id="houilineAngle" type="number" class="ml-form-input" value="90" min="0" max="360" step="1" />
+      </div>
+      <div class="ml-style-row">
+        <label>色 <input id="houilineColor" type="color" value="#b71c1c" /></label>
+        <label>太さ <input id="houilineWeight" type="number" min="1" max="8" value="1.5" step="0.5" class="ml-num-sm" /></label>
+        <label>不透明度 <input id="houilineOpacity" type="number" min="10" max="100" value="80" step="5" class="ml-num-sm" />%</label>
+      </div>
+      <div class="ml-dialog-actions">
+        <button type="button" id="houilineClearBtn">消去</button>
+        <button type="button" id="houilineApplyBtn" class="ml-btn-primary">表示</button>
+        <button type="button" data-close-modal="houilineModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 外部タイルダイアログ（Upstream GSI.LoadOutsideTileDialog 移植） -->
+  <div id="outsideTileModal" class="gsi_dialog ml-dialog" role="dialog" aria-modal="true" aria-labelledby="outsideTileModalTitle" style="display:none;">
+    <div class="gsi_dialog_header">
+      <div id="outsideTileModalTitle" class="title">外部タイル / GeoJSON / PMTiles 追加</div>
+      <button type="button" class="ml-dialog-close" data-close-modal="outsideTileModal" title="閉じる" aria-label="外部タイルダイアログを閉じる">
+        <img src="./image/system/close.png" alt="" />
+      </button>
+    </div>
+    <div class="gsi_dialog_content ml-dialog-body">
+      <div class="ml-form-row">
+        <label for="outsideTileTitle">タイトル</label>
+        <input id="outsideTileTitle" type="text" class="ml-form-input" placeholder="例：カスタムレイヤー" />
+      </div>
+      <div class="ml-form-row">
+        <label for="outsideTileUrl">URL（<code>{z}/{x}/{y}</code> / <code>.geojson</code> / <code>.pmtiles</code>）</label>
+        <input id="outsideTileUrl" type="url" class="ml-form-input" placeholder="https://example.com/{z}/{x}/{y}.png" />
+      </div>
+      <div class="ml-form-row">
+        <label class="ml-check-inline"><input id="outsideTileTms" type="checkbox" /> 南西原点（TMS）</label>
+      </div>
+      <div class="ml-form-grid">
+        <div class="ml-form-row">
+          <label for="outsideTileMinZoom">最小ズーム</label>
+          <input id="outsideTileMinZoom" type="number" class="ml-form-input" value="0" min="0" max="22" />
+        </div>
+        <div class="ml-form-row">
+          <label for="outsideTileMaxZoom">最大ズーム</label>
+          <input id="outsideTileMaxZoom" type="number" class="ml-form-input" value="18" min="0" max="22" />
+        </div>
+      </div>
+      <div class="ml-dialog-actions">
+        <button type="button" id="outsideTileAddBtn" class="ml-btn-primary">地図に追加</button>
+        <button type="button" data-close-modal="outsideTileModal">閉じる</button>
+      </div>
+    </div>
+  </div>
+
+  <script>window.GSI = window.GSI || {};</script>
+  <script src="./js/setting.js"></script>
+  <script src="./js/jiki.js"></script>
+  <script src="./js.lib/togeojson.js"></script>
+  <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
   <script src="./js.lib/pmtiles.js"></script>
-
+  <script src="./js/maplibre_app.js"></script>
+  <script src="./js/maplibre_tools.js"></script>
 </body>
-
 </html>

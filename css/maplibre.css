@@ -1,0 +1,1796 @@
+/* gsimaps.css を直接流用しつつ、MapLibre GL JS 向けに最小限の配置・補完のみ定義 */
+
+html,
+body.ml-body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.print-only {
+  display: none;
+}
+
+/* ヘッダー配置調整（MapLibre 版は Apple HIG 標準の 44px） */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  line-height: 44px;
+  z-index: 10002;
+  padding-left: 106px;
+  padding-right: 376px;
+  display: flex;
+  align-items: center;
+}
+
+#header .logoarea {
+  top: 50%;
+  left: 6px;
+  transform: translateY(-50%);
+}
+
+#header #search_f {
+  position: relative;
+  flex: 1 1 auto;
+  max-width: 680px;
+  display: flex;
+  align-items: center;
+}
+
+#header #query {
+  height: 32px;
+  line-height: 32px;
+  margin-top: 0;
+  padding: 0 10px 0 34px;
+}
+
+#header .magnifyingglass {
+  position: absolute;
+  left: 7px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  border: 0;
+  background: transparent;
+  padding: 2px;
+  cursor: pointer;
+}
+
+#header .gsi-header-tools {
+  height: 44px;
+  padding: 0 6px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+
+#header .gsi-header-tool-icon.withtitle {
+  height: 30px;
+}
+
+#header .gsi-header-tool-icon.ml-tool-reload {
+  width: auto;
+  min-width: 78px;
+}
+
+/* 検索候補ドロップダウン */
+.ml-search-results {
+  position: absolute;
+  top: 38px;
+  left: 0;
+  right: 0;
+  max-width: 680px;
+  max-height: 260px;
+  overflow-y: auto;
+  background: var(--dads-white);
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-lg);
+  box-shadow: var(--dads-elevation-2);
+  z-index: 10010;
+  line-height: 1.4;
+}
+
+.ml-search-result-item {
+  display: block;
+  width: 100%;
+  padding: 7px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--hig-hairline-subtle);
+  background: transparent;
+  color: var(--dads-solid-gray-900);
+  text-align: left;
+  font-size: 12.5px;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.ml-search-result-item:last-child {
+  border-bottom: 0;
+}
+
+.ml-search-result-item:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* 地図本体（MapLibre標準の白手 grab/grabbing カーソルをブラウザ標準に戻す） */
+#map {
+  position: fixed;
+  top: 44px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(100% - 44px);
+}
+
+.maplibregl-canvas-container.maplibregl-interactive,
+.maplibregl-canvas-container.maplibregl-interactive:active,
+.maplibregl-interactive {
+  cursor: default !important;
+}
+
+.maplibregl-ctrl-top-right {
+  top: 8px;
+  right: 8px;
+}
+
+.maplibregl-ctrl-bottom-left {
+  bottom: 32px;
+  left: 8px;
+}
+
+/* 左パネル展開時にフッターとスケールバーが隠れないよう右へ逃がす（デスクトップ） */
+@media (min-width: 721px) {
+  body.ml-menu-open #gsiFooter.gsi-footer-container {
+    left: 308px;
+  }
+  body.ml-menu-open .maplibregl-ctrl-bottom-left {
+    left: 316px;
+  }
+}
+
+/* 中心十字 */
+.gsi_centercross {
+  position: fixed;
+  top: 44px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+/* 左上の「地図」ボタン */
+.gsi-mapmenu-btn {
+  position: fixed;
+  top: 52px;
+  left: 8px;
+  z-index: 950;
+  box-sizing: content-box;
+}
+
+/* 左サイドパネル：gsimaps.css の本物構造を 2 段高さで自然に配置 */
+.gsi-mapmenu-container {
+  position: fixed;
+  top: 44px;
+  bottom: 0;
+  left: 0;
+  width: 308px;
+  z-index: 10001;
+}
+
+.gsi-mapmenu-container .close-btn {
+  cursor: pointer;
+}
+
+#mapListPanel.gsi-maplistpanel-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60%;
+  display: flex;
+  flex-direction: column;
+  padding: 2px 2px 1px 2px;
+  box-sizing: border-box;
+}
+
+#mapListPanel .gsi-basemappanel-container {
+  position: static;
+  flex: 0 0 auto;
+  margin-bottom: 2px;
+}
+
+#mapListPanel .gsi-maplist-contentframe {
+  position: static;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0;
+  background: #fff;
+}
+
+#mapListPanel .gsi-maplist-headerframe {
+  flex: 0 0 auto;
+  background: #333;
+}
+
+#mapListPanel .gsi-maplist-searchframe {
+  flex: 0 0 auto;
+}
+
+#mapListPanel .gsi-maplist-contentcontainer {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+#mapListPanel .gsi-maplist-contentcontainer .scroll-frame {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 3px;
+}
+
+#showingMapListPanel.gsi-showingmaplistpanel-container {
+  position: absolute;
+  top: 60%;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  padding-top: 1px;
+}
+
+#showingMapListPanel .gsi-showingmaplist-scrollframe {
+  top: 30px;
+}
+
+/* 情報ツリー（既存 .layertreedialog_ul を流用 + 入れ子開閉の最小定義） */
+#layerTreeContainer .layertreedialog_ul .layertreedialog_ul {
+  margin-left: 10px;
+  padding-left: 6px;
+  border-left: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+.ml-tree-group-children {
+  display: none;
+}
+
+.ml-tree-group.is-open > .ml-tree-group-children {
+  display: block;
+}
+
+.layertreedialog_ul li a.item.is-unsupported {
+  color: #888;
+}
+
+/* 選択中の地図（ドラッグ並び替え中心の 2 段構成） */
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 0;
+  padding: 8px 8px 8px 4px;
+  background: var(--dads-white);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+  transition: background-color 0.12s ease;
+  user-select: none;
+}
+
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item:last-child {
+  border-bottom: 0;
+}
+
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item:hover {
+  background: rgba(0, 0, 0, 0.035);
+}
+
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item.is-dragging {
+  opacity: 0.55;
+  background: rgba(0, 23, 193, 0.05);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+  cursor: default;
+}
+
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item.drag-over-top {
+  box-shadow: inset 0 2px 0 0 var(--dads-blue-900);
+}
+
+#selectedLayerList.viewlistdialog_ul li.ml-selected-item.drag-over-bottom {
+  box-shadow: inset 0 -2px 0 0 var(--dads-blue-900);
+}
+
+.ml-selected-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 2px;
+}
+
+.ml-drag-handle {
+  flex: 0 0 18px;
+  width: 18px;
+  height: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(0, 0, 0, 0.34);
+  cursor: ns-resize;
+  touch-action: none;
+  border-radius: 4px;
+}
+
+.ml-drag-handle:hover {
+  color: rgba(0, 0, 0, 0.65);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.ml-drag-handle:active {
+  cursor: ns-resize;
+}
+
+.ml-vis-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: url(../image/system/view.png);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  cursor: pointer;
+}
+
+.ml-vis-btn:hover {
+  background-color: rgba(0, 0, 0, 0.06);
+}
+
+.ml-vis-btn.is-off {
+  background-image: url(../image/system/noview.png);
+  opacity: 0.45;
+}
+
+.ml-selected-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 1px 4px 0 2px;
+  font-size: 12.5px;
+  line-height: 1.4;
+  color: var(--dads-solid-gray-900);
+  word-break: break-word;
+  cursor: default;
+  touch-action: none;
+}
+
+.ml-selected-item.is-hidden .ml-selected-title {
+  color: var(--dads-solid-gray-536);
+}
+
+.ml-remove-btn {
+  flex: 0 0 22px;
+  width: 22px;
+  height: 20px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background-color: transparent;
+  background-image: url(../image/system/close.png);
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: 13px 13px;
+  opacity: 0.48;
+  cursor: pointer;
+  transition: opacity 0.12s ease, background-color 0.12s ease;
+}
+
+.ml-remove-btn:hover {
+  opacity: 1;
+  background-color: rgba(206, 0, 0, 0.1);
+}
+
+.ml-selected-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding-left: 20px;
+}
+
+#selectedLayerList.viewlistdialog_ul li .ml-action-pill {
+  position: static;
+  transform: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  height: 22px;
+  line-height: 22px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: rgba(0, 0, 0, 0.055);
+  color: #333333;
+  font-family: var(--dads-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.12s ease, color 0.12s ease, opacity 0.12s ease;
+}
+
+#selectedLayerList.viewlistdialog_ul li .ml-action-pill:hover {
+  background: rgba(0, 23, 193, 0.1);
+  color: var(--dads-blue-900);
+}
+
+#selectedLayerList.viewlistdialog_ul li.is-hidden .ml-action-pill.opacity_btn {
+  opacity: 0.55;
+}
+
+#selectedLayerList.viewlistdialog_ul li .ml-info-btn {
+  width: 22px;
+  padding: 0;
+  justify-content: center;
+}
+
+.ml-info-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+  border-radius: 9999px;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* 透過率ポップアップ（既存 .viewlistdialog_opacity_window を fixed レイアウトで補完） */
+.viewlistdialog_opacity_window {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.viewlistdialog_opacity_window .value,
+.viewlistdialog_opacity_window .slider {
+  float: none;
+}
+
+.viewlistdialog_opacity_window .slider input[type="range"] {
+  width: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+/* 左下フッター（1行固定でスケールバー被りを防止） */
+#gsiFooter.gsi-footer-container {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 900;
+  padding: 4px 12px;
+}
+
+#gsiFooter .item-frame {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  overflow: hidden;
+}
+
+#statusCoords,
+#statusZoom {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-family: var(--dads-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+#statusZoom.heading.zoom {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+#gsiFooter .ml-footer-attrib {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin-left: auto;
+  text-align: right;
+  font-size: 10px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#gsiFooter .ml-footer-attrib a {
+  color: var(--dads-blue-100);
+  text-decoration: underline;
+}
+
+.seismaps-legend-panel {
+  bottom: 34px;
+}
+
+/* モーダル背景オーバーレイ */
+.ml-dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 10040;
+}
+
+/* ダイアログ（既存 .gsi_dialog を画面中央固定） */
+.gsi_dialog.ml-dialog {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 400px;
+  max-width: calc(100vw - 24px);
+  z-index: 10050;
+}
+
+.gsi_dialog.ml-dialog-wide {
+  width: 560px;
+}
+
+.gsi_dialog.ml-dialog .gsi_dialog_header {
+  cursor: default;
+  padding: 11px 40px 11px 16px;
+}
+
+.ml-dialog-close {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: var(--dads-radius-sm);
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+
+.ml-dialog-close:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ml-dialog-close img {
+  width: 14px;
+  height: 14px;
+  filter: invert(1);
+}
+
+.ml-dialog-body {
+  padding: 14px 16px;
+  max-height: 70vh;
+  overflow-y: auto;
+  color: var(--dads-solid-gray-900);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ml-info-body img {
+  max-width: 100%;
+  height: auto;
+}
+
+.ml-form-row {
+  margin-bottom: 10px;
+}
+
+.ml-form-row label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--dads-solid-gray-900);
+}
+
+.ml-form-input {
+  width: 100%;
+  height: 34px;
+  padding: 5px 10px;
+  margin-top: 4px;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  border-radius: var(--dads-radius-sm);
+  font-size: 13px;
+  color: var(--dads-solid-gray-900);
+  background: var(--dads-white);
+  box-sizing: border-box;
+  transition: border-color 0.12s ease, background-color 0.12s ease;
+}
+
+.ml-form-input:hover {
+  border-color: rgba(0, 0, 0, 0.45);
+}
+
+.ml-dialog-note {
+  margin: 10px 0;
+  font-size: 12px;
+  color: var(--dads-solid-gray-600);
+}
+
+.ml-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.ml-dialog-actions button {
+  min-height: 34px;
+  padding: 6px 14px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+  border-radius: 7px;
+  border: 1px solid var(--dads-blue-900);
+  background: var(--dads-white);
+  color: var(--dads-blue-900);
+  cursor: pointer;
+  transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+}
+
+.ml-dialog-actions button:hover {
+  background: var(--dads-blue-50);
+  border-color: var(--dads-blue-1000);
+  color: var(--dads-blue-1000);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ml-dialog-actions button:active {
+  background: var(--dads-blue-100);
+}
+
+.ml-dialog-actions button.ml-btn-primary,
+.ml-btn-primary {
+  background: var(--dads-blue-900);
+  color: var(--dads-white);
+  border: 1px solid var(--dads-blue-900);
+}
+
+.ml-dialog-actions button.ml-btn-primary:hover,
+.ml-btn-primary:hover {
+  background: var(--dads-blue-1000);
+  border-color: var(--dads-blue-1000);
+  color: var(--dads-white);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ml-dialog-actions button.ml-btn-primary:active,
+.ml-btn-primary:active {
+  background: #000b61;
+}
+
+/* トースト */
+.ml-toast {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10060;
+}
+
+.ml-notify-toast {
+  position: fixed;
+  top: 48px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10060;
+  padding: 8px 16px;
+  border-radius: var(--dads-radius-md);
+  background: var(--dads-solid-gray-900);
+  color: var(--dads-white);
+  font-size: 13px;
+  line-height: 1.4;
+  box-shadow: var(--dads-elevation-2);
+  pointer-events: none;
+}
+
+/* ポップアップテーブル */
+.maplibregl-popup-content {
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.popup-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dads-solid-gray-900);
+  border-bottom: 1px solid var(--dads-solid-gray-300);
+  padding-bottom: 4px;
+}
+
+.popup-table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+.popup-table td {
+  padding: 4px 6px;
+  border: 1px solid var(--dads-solid-gray-200);
+  font-size: 12px;
+  line-height: 1.45;
+  vertical-align: top;
+  word-break: break-word;
+}
+
+.popup-table td:first-child {
+  background: var(--dads-solid-gray-50);
+  color: var(--dads-solid-gray-900);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* モバイル調整 */
+@media (max-width: 720px) {
+  #header {
+    padding: 4px 4px 5px 8px;
+    height: auto;
+    min-height: 40px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  #header .logoarea {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin-right: 8px;
+  }
+
+  #header .gsi-header-tools {
+    position: static;
+    margin-left: auto;
+    height: 34px;
+    padding-top: 2px;
+  }
+
+  #header .gsi-header-tool-icon.withtitle,
+  #header .gsi-header-tool-icon.ml-tool-reload {
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    padding: 0;
+    background-position: 50% 50%;
+  }
+
+  #header .gsi-header-tool-icon .title {
+    display: none;
+  }
+
+  #header .magnifyingglass {
+    display: none;
+  }
+
+  #header #search_f {
+    order: 3;
+    flex: 1 1 100%;
+    margin-top: 2px;
+  }
+
+  #header #query {
+    padding-left: 10px;
+  }
+
+  #map,
+  .gsi_centercross {
+    top: 78px;
+    height: calc(100% - 78px);
+  }
+
+  .gsi-mapmenu-btn {
+    top: 86px;
+  }
+
+  .gsi-mapmenu-container {
+    top: 78px;
+    width: min(308px, calc(100vw - 36px));
+  }
+
+  .ml-tool-panel.gsi-menu-rightpanel {
+    top: 78px;
+  }
+
+  .ml-tool-popup.gsi-menu-popuppanel {
+    top: 90px;
+    right: 86px;
+  }
+
+  #gsiFooter.gsi-footer-container {
+    max-width: 100vw;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * Upstream「ツール」右サイドバー & サブパネル & 各種ツール UI
+ * ------------------------------------------------------------------ */
+.ml-tool-panel.gsi-menu-rightpanel {
+  position: fixed;
+  top: 44px;
+  right: 0;
+  bottom: 0;
+  width: 78px;
+  z-index: 10001;
+  overflow-y: auto;
+  padding: 6px 0;
+  box-sizing: border-box;
+}
+
+.ml-tool-panel.gsi-menu-rightpanel ul {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ml-tool-panel.gsi-menu-rightpanel ul li {
+  margin: 0;
+}
+
+.ml-tool-item {
+  position: relative;
+  display: block;
+  width: 66px;
+  height: 62px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center 4px;
+  background-size: 40px 40px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.ml-tool-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ml-tool-item.on {
+  background-color: rgba(0, 23, 193, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.ml-tool-item .title {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 4px;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #fff;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.ml-tool-popup.gsi-menu-popuppanel {
+  position: fixed;
+  right: 84px;
+  bottom: 46px;
+  z-index: 10005;
+  display: grid;
+  grid-template-columns: repeat(3, 66px);
+  gap: 6px;
+  max-width: none;
+  padding: 8px;
+}
+
+.ml-tool-popup-item {
+  position: relative;
+  display: block;
+  width: 68px;
+  height: 74px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center 6px;
+  background-size: 34px 34px;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.14s ease;
+}
+
+.ml-tool-popup-item:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.ml-tool-popup-item.on {
+  background-color: rgba(0, 23, 193, 0.45);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+}
+
+.ml-tool-popup-item .title {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 4px;
+  font-size: 10px;
+  line-height: 1.15;
+  color: #fff;
+  text-align: center;
+}
+
+/* ツールパネル展開時に右側コントロールと凡例を左へ逃がす */
+body.ml-tool-open .maplibregl-ctrl-top-right {
+  right: 86px;
+}
+
+body.ml-tool-open .seismaps-legend-panel {
+  right: 86px;
+}
+
+body.ml-tool-open #gsiFooter.gsi-footer-container {
+  right: 78px;
+}
+
+/* 計測・断面図・作図操作バー */
+.ml-tool-actionbar {
+  position: fixed;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 980;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  max-width: calc(100vw - 24px);
+  padding: 8px 12px;
+  background: var(--dads-white);
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-lg);
+  box-shadow: var(--dads-elevation-2);
+  font-size: 12.5px;
+  color: var(--dads-solid-gray-900);
+}
+
+.ml-tool-actiontext {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-tool-actionbtns {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ml-tool-actionbtns button,
+.ml-tool-mode-group button,
+.ml-compare-toolbar button {
+  padding: 4px 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  background: var(--dads-white);
+  color: var(--dads-solid-gray-900);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ml-tool-actionbtns button:hover,
+.ml-tool-mode-group button:hover,
+.ml-compare-toolbar button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.ml-tool-actionbtns button.ml-btn-primary {
+  background: var(--dads-blue-900);
+  border-color: var(--dads-blue-900);
+  color: var(--dads-white);
+}
+
+.ml-tool-actionbtns button.ml-btn-primary:hover {
+  background: var(--dads-blue-1000);
+}
+
+.ml-tool-mode-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ml-tool-mode-group button.on {
+  background: rgba(0, 23, 193, 0.1);
+  border-color: var(--dads-blue-900);
+  color: var(--dads-blue-900);
+}
+
+.ml-form-file {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-size: 12.5px;
+}
+
+/* 並べて比較 / 重ねて比較 */
+.ml-compare-map {
+  position: fixed;
+  top: 44px;
+  bottom: 0;
+  right: 0;
+  width: 50%;
+  z-index: 2;
+}
+
+body.ml-split-mode #map {
+  right: 50%;
+  width: 50%;
+}
+
+body.ml-split-mode .ml-compare-map {
+  left: 50%;
+  width: 50%;
+  border-left: 2px solid var(--dads-solid-gray-800);
+}
+
+body.ml-swipe-mode .ml-compare-map {
+  left: 0;
+  right: 0;
+  width: 100%;
+  clip-path: inset(0 0 0 50%);
+}
+
+.ml-compare-toolbar {
+  position: fixed;
+  top: 52px;
+  right: 52px;
+  z-index: 985;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: var(--dads-white);
+  border: 1px solid var(--hig-hairline);
+  border-radius: var(--dads-radius-md);
+  box-shadow: var(--dads-elevation-2);
+  font-size: 12px;
+}
+
+body.ml-tool-open .ml-compare-toolbar {
+  right: 128px;
+}
+
+.ml-compare-toolbar select {
+  height: 26px;
+  padding: 0 6px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 5px;
+  background: var(--dads-white);
+  font-size: 12px;
+}
+
+.ml-compare-slider {
+  position: fixed;
+  top: 44px;
+  bottom: 0;
+  left: 50%;
+  width: 3px;
+  margin-left: -1.5px;
+  background: var(--dads-solid-gray-800);
+  z-index: 970;
+  cursor: ew-resize;
+  touch-action: none;
+}
+
+.ml-compare-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--dads-solid-gray-800);
+  color: var(--dads-white);
+  border: 2px solid var(--dads-white);
+  box-shadow: var(--dads-elevation-2);
+  font-size: 14px;
+  user-select: none;
+}
+
+/* 断面図 SVG */
+.ml-danmen-summary {
+  margin-bottom: 10px;
+  font-size: 12.5px;
+  color: var(--dads-solid-gray-800);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-danmen-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fafafa;
+  border: 1px solid var(--hig-hairline);
+  border-radius: 6px;
+}
+
+/* 比較ツールバー連動スイッチ */
+.ml-compare-sync {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* 計測モード切替 */
+.ml-measure-switch {
+  display: inline-flex;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.ml-measure-switch button {
+  padding: 3px 9px;
+  border: 0;
+  background: #fff;
+  color: #333;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.ml-measure-switch button.on {
+  background: var(--dads-blue-900);
+  color: #fff;
+}
+
+/* 地図上ラベル（磁北線・等距圏・方位線） */
+.ml-map-label {
+  pointer-events: none;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-label-jihoku {
+  color: #c62828;
+  border-color: rgba(198, 40, 40, 0.45);
+}
+
+.ml-label-toukyo {
+  color: #004d40;
+  border-color: rgba(0, 77, 64, 0.45);
+}
+
+.ml-label-houi {
+  color: #b71c1c;
+  border-color: rgba(183, 28, 28, 0.45);
+}
+
+/* ダイアログ内グリッド・スタイル行・フィーチャ一覧 */
+.ml-form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.ml-style-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  font-size: 12px;
+}
+
+.ml-style-row label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ml-style-row input[type="color"] {
+  width: 28px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid rgba(0, 0, 0, 0.25);
+  border-radius: 4px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.ml-num-sm {
+  width: 56px;
+  height: 26px;
+  padding: 2px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.ml-center-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+}
+
+.ml-center-row span {
+  flex: 1 1 auto;
+  font-family: var(--dads-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-center-row button,
+.ml-feature-export-btns button,
+.ml-feature-item button {
+  padding: 3px 8px;
+  border: 1px solid rgba(0, 0, 0, 0.22);
+  border-radius: 4px;
+  background: #fff;
+  color: #222;
+  font-size: 11.5px;
+  cursor: pointer;
+}
+
+.ml-center-row button:hover,
+.ml-feature-export-btns button:hover,
+.ml-feature-item button:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.ml-inline-input {
+  display: flex;
+  gap: 6px;
+  margin-top: 4px;
+}
+
+.ml-inline-input .ml-form-input {
+  margin-top: 0;
+}
+
+.ml-inline-input select {
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid rgba(0, 0, 0, 0.24);
+  border-radius: var(--dads-radius-sm);
+  background: #fff;
+  font-size: 13px;
+}
+
+.ml-radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+}
+
+.ml-radio-group label,
+.ml-check-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+}
+
+.ml-feature-list-wrap {
+  margin-top: 10px;
+  border: 1px solid var(--hig-hairline);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ml-feature-list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #f6f6f8;
+  border-bottom: 1px solid var(--hig-hairline-subtle);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ml-feature-export-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.ml-feature-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.ml-feature-empty {
+  padding: 12px;
+  text-align: center;
+  font-size: 12px;
+  color: var(--dads-solid-gray-536);
+}
+
+.ml-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--hig-hairline-subtle);
+  font-size: 12px;
+}
+
+.ml-feature-item:last-child {
+  border-bottom: 0;
+}
+
+.ml-feature-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ml-feature-name.is-off {
+  color: var(--dads-solid-gray-536);
+}
+
+/* 断面図コントロール & ホバー */
+.ml-danmen-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.ml-danmen-hover {
+  min-height: 18px;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: var(--dads-solid-gray-600);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ------------------------------------------------------------------
+ * 本家 GSI Sakuzu ダイアログ群 — 配置・MapLibre 橋渡し専用 CSS
+ * （見た目は css/gsimaps.css の本家クラスをそのまま使用）
+ * ------------------------------------------------------------------ */
+.gsi_dialog.ml-sakuzu-dialog {
+  position: fixed;
+  top: 54px;
+  right: 128px;
+  left: auto;
+  width: 348px;
+  max-width: calc(100vw - 136px);
+  z-index: 10020;
+}
+
+body:not(.ml-tool-open) .gsi_dialog.ml-sakuzu-dialog {
+  right: 52px;
+}
+
+.ml-sakuzu-dialog .gsi_dialog_header {
+  cursor: move;
+}
+
+.ml-sakuzu-dialog .gsi_sakuzu_dialog_modeselect {
+  white-space: nowrap;
+}
+
+.gsi_dialog.ml-sakuzu-dialog .gsi-sakuzudialog-list-container {
+  max-height: 280px;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog {
+  position: fixed;
+  left: 50%;
+  top: 80px;
+  width: 350px;
+  max-width: calc(100vw - 16px);
+  max-height: calc(100vh - 56px);
+  overflow-x: hidden;
+  overflow-y: auto;
+  z-index: 10025;
+  border: 1px solid #333;
+  background: #fff;
+  color: #000;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog .gsi-sakuzuinfoedit-dialog-header {
+  cursor: move;
+  background: #eee;
+  color: #000;
+  border-bottom: 1px solid #ccc;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog .gsi-sakuzuinfoedit-dialog-title {
+  color: #000;
+  font-size: 15px;
+  padding: 5px 8px 5px 28px;
+  background: #eee;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog .gsi-sakuzuinfoedit-dialog-title .strong {
+  color: #000;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog .gsi-sakuzuinfoedit-dialog-content-contentframe {
+  overflow: visible;
+  height: auto;
+}
+
+.gsi_dialog.ml-sakuzu-infoedit-dialog .gsi-sakuzuinfoedit-dialog-content {
+  padding: 4px 6px 6px;
+}
+
+.gsi-topmostwindow-container.gsi-sakuzu-load-window .frame .message {
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.ml-sakuzu-infoedit-dialog input[type="color"].color_select {
+  width: 40px;
+  height: 24px;
+  padding: 1px;
+  border: 1px solid #999;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.ml-sakuzu-icon-trigger {
+  cursor: pointer;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border: 1px solid #999;
+  border-radius: 3px;
+  padding: 2px;
+  background: #fff;
+  vertical-align: middle;
+  box-sizing: border-box;
+}
+
+.ml-sakuzu-icon-popup {
+  position: relative;
+  margin-top: 4px;
+  max-height: 140px;
+  overflow-y: auto;
+  border: 1px solid #999;
+  background: #fff;
+  padding: 4px;
+}
+
+.ml-sakuzu-icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(28px, 1fr));
+  gap: 2px;
+}
+
+.ml-sakuzu-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 2px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.ml-sakuzu-icon-btn:hover {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+
+.ml-sakuzu-icon-btn.active {
+  border-color: #0017c1;
+  background: rgba(0, 23, 193, 0.1);
+}
+
+.ml-sakuzu-icon-btn img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+}
+
+.ml-sakuzu-colorbtn {
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.ml-sakuzu-colorbtn input[type="color"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+
+.ml-sakuzu-bgtrans {
+  position: absolute;
+  left: 254px;
+  top: 7px;
+  font-size: 11px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ml-sakuzu-group-subitems {
+  margin: 4px 0 0 18px;
+  padding: 2px 0 0;
+  list-style: none;
+  border-top: 1px dashed #ccc;
+}
+
+.ml-sakuzu-group-subitems li {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 4px;
+  font-size: 11.5px;
+}
+
+.ml-sakuzu-group-subitems li.is-editing {
+  background: rgba(52, 142, 187, 0.15);
+  font-weight: bold;
+}
+
+.ml-sakuzu-subitem-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.gsi-topmostwindow-container.gsi-sakuzu-load-window,
+.gsi-topmostwindow-container.gsi-sakuzu-save-window {
+  position: fixed;
+  z-index: 10050;
+}
+
+.gsi-topmostwindow-container.gsi-sakuzu-load-window .frame,
+.gsi-topmostwindow-container.gsi-sakuzu-save-window .frame {
+  left: 50%;
+  top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  max-width: calc(100vw - 24px);
+}
+
+.gsi-sakuzu-save-window .frame .textarea-frame textarea {
+  width: 100%;
+  height: 180px;
+  font-family: var(--dads-font-mono, monospace);
+  font-size: 11px;
+  box-sizing: border-box;
+}
+
+.ml-sakuzu-icon-marker {
+  cursor: pointer;
+  line-height: 0;
+}
+
+.ml-sakuzu-icon-marker img {
+  display: block;
+  object-fit: contain;
+}
+
+.ml-sakuzu-div-icon {
+  white-space: pre-wrap;
+  line-height: 1.3;
+  cursor: pointer;
+  pointer-events: auto;
+  padding: 1px 3px;
+  border-radius: 2px;
+  text-shadow: 0 0 2px rgba(255, 255, 255, 0.85);
+}
+
+.ml-sakuzu-point-label {
+  pointer-events: none;
+  padding: 1px 4px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(0, 0, 0, 0.18);
+  border-radius: 3px;
+  font-size: 11px;
+  color: #1a1a1c;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .gsi_dialog.ml-sakuzu-dialog {
+    top: 86px;
+    right: 8px;
+    width: calc(100vw - 16px);
+    max-width: none;
+  }
+}
+
+/* 本家 Leaflet.draw 準拠カーソル追従ツールチップ & 編集ハンドル */
+.ml-draw-tooltip {
+  position: fixed;
+  z-index: 10030;
+  pointer-events: none;
+  padding: 4px 8px;
+  border-radius: 4px;
+  background: rgba(26, 26, 28, 0.9);
+  color: #ffffff;
+  font-size: 11.5px;
+  line-height: 1.35;
+  white-space: nowrap;
+  box-shadow: var(--dads-elevation-1);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-sakuzu-diameter {
+  margin-left: 6px;
+  font-size: 11.5px;
+  color: var(--dads-solid-gray-600);
+  font-variant-numeric: tabular-nums;
+}
+
+.ml-edit-handle {
+  width: 10px;
+  height: 10px;
+  background: #ffffff;
+  border: 2px solid var(--dads-blue-900);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+  cursor: move;
+  box-sizing: border-box;
+  transition: transform 0.1s ease;
+}
+
+.ml-edit-handle:hover {
+  transform: scale(1.25);
+}
+
+.ml-edit-handle.is-center {
+  border-radius: 50%;
+  background: var(--dads-blue-900);
+  border-color: #ffffff;
+  width: 12px;
+  height: 12px;
+}
+
+.ml-edit-handle.is-resize {
+  border-radius: 50%;
+  cursor: ew-resize;
+}
+
+/* 印刷レイアウト */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+
+  html,
+  body.ml-body {
+    overflow: visible !important;
+    background: #fff !important;
+    height: auto !important;
+  }
+
+  #header,
+  .gsi-mapmenu-btn,
+  .gsi-mapmenu-container,
+  .gsi_centercross,
+  .gsi-footer-container,
+  #zoomGuidePanel,
+  .seismaps-legend-panel,
+  .gsi_dialog,
+  .ml-toast,
+  .ml-notify-toast,
+  .maplibregl-ctrl-top-right {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  #printHeader {
+    margin-bottom: 5mm;
+    border-bottom: 1px solid #333;
+    padding-bottom: 2mm;
+  }
+
+  #printTitleOutput {
+    margin: 0;
+    font-size: 18pt;
+  }
+
+  #printMetaOutput {
+    font-size: 9pt;
+    color: #444;
+    margin-top: 1mm;
+  }
+
+  #map {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    width: 100% !important;
+    height: 145mm !important;
+    border: 1px solid #999;
+  }
+
+  #printFooter {
+    margin-top: 4mm;
+    font-size: 8.5pt;
+    color: #333;
+  }
+
+  #printLegendArea {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6mm;
+    margin-bottom: 2mm;
+  }
+
+  .print-legend-item img {
+    max-height: 30mm;
+    max-width: 70mm;
+    border: 1px solid #ccc;
+  }
+}

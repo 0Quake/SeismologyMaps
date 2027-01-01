@@ -138,6 +138,34 @@
       url: "https://maps-1fy.pages.dev/tiles/tiles-v1/usgs_avs30_slope.pmtiles",
       minNativeZoom: 0,
       maxNativeZoom: 6
+    },
+    "sources/blank13.geojson": {
+      id: "china_geosck2026_avs",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/china_geosck2026_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 8
+    },
+    "sources/blank14.geojson": {
+      id: "armenia_avs",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/armenia_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
+    "sources/blank15.geojson": {
+      id: "dingri_avs",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/dingri_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 10
+    },
+    "sources/blank16.geojson": {
+      id: "pakistan_avs",
+      type: "pmtiles",
+      url: "https://maps-1fy.pages.dev/tiles/tiles-v1/pakistan_avs30.pmtiles",
+      minNativeZoom: 0,
+      maxNativeZoom: 7
     }
   };
 

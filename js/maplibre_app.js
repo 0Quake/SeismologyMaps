@@ -698,7 +698,42 @@
     if (url.indexOf("{z}") !== -1 && /\.geojson(\?.*)?$/i.test(url)) return "geojson_tile";
     if (url.indexOf("{z}") !== -1 && /\.(png|jpe?g|webp)(\?.*)?$/i.test(url)) return "raster";
     if (/\.geojson(\?.*)?$/i.test(url)) return "geojson";
+    if (/\.kml(\?.*)?$/i.test(url)) return "kml";
     return "unsupported";
+  }
+
+  function fetchKmlAsGeoJson(url, signal) {
+    if (typeof toGeoJSON === "undefined" || !toGeoJSON.kml) {
+      return Promise.reject(new Error("toGeoJSON.kml is not available"));
+    }
+    return fetch(url, signal ? { signal: signal } : undefined)
+      .then(function (res) {
+        if (!res.ok) throw new Error("HTTP " + res.status + " for " + url);
+        return res.text();
+      })
+      .then(function (text) {
+        var xmlDoc = new DOMParser().parseFromString(text, "text/xml");
+        if (xmlDoc.getElementsByTagName("parsererror").length > 0) {
+          throw new Error("Invalid KML XML: " + url);
+        }
+        var fc = toGeoJSON.kml(xmlDoc);
+        var features = ((fc && fc.features) || []).filter(function (f) {
+          return f && f.geometry;
+        });
+        features.forEach(function (f) {
+          var p = f.properties || (f.properties = {});
+          if (p.stroke && !p._color) p._color = p.stroke;
+          if (p["stroke-opacity"] != null && p._opacity == null) p._opacity = Number(p["stroke-opacity"]);
+          if (p["stroke-width"] != null && p._weight == null) p._weight = Number(p["stroke-width"]);
+          if (p.fill && !p._fillColor) p._fillColor = p.fill;
+          if (p["fill-opacity"] != null && p._fillOpacity == null) {
+            var fo = Number(p["fill-opacity"]);
+            p._fillOpacity = fo;
+            if (fo === 0 && p._fill == null) p._fill = false;
+          }
+        });
+        return { type: "FeatureCollection", features: features };
+      });
   }
 
   function getLayerKey(def) {
@@ -1041,6 +1076,29 @@
         .catch(function (err) {
           console.error("Failed to load GeoJSON:", def.url, err);
           showToast("データの読み込みに失敗しました: " + (def.title || ""));
+        })
+        .finally(endLoading);
+    } else if (kind === "kml") {
+      map.addSource(entry.sourceId, {
+        type: "geojson",
+        data: { type: "FeatureCollection", features: [] }
+      });
+      addVectorSublayers(entry, false, false);
+      var kmlController = typeof AbortController !== "undefined" ? new AbortController() : null;
+      entry.abortController = kmlController;
+      beginLoading();
+      fetchKmlAsGeoJson(def.url, kmlController ? kmlController.signal : undefined)
+        .then(function (geojson) {
+          if (kmlController && kmlController.signal.aborted) return;
+          var s = map.getSource(entry.sourceId);
+          if (s && activeLayers.includes(entry)) {
+            s.setData(geojson);
+          }
+        })
+        .catch(function (err) {
+          if (kmlController && kmlController.signal.aborted) return;
+          console.error("Failed to load KML:", def.url, err);
+          showToast("KMLデータの読み込みに失敗しました: " + (def.title || ""));
         })
         .finally(endLoading);
     } else if (kind === "realtime") {
